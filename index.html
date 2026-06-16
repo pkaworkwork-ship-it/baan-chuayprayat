@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ช่วยประหยัด | บ้านเดี่ยวชั้นเดียว พร้อมอยู่ · เมืองลำปาง</title>
+<meta name="description" content="ช่วยประหยัด — ขายบ้านเดี่ยวชั้นเดียวสไตล์โมเดิร์น เมืองลำปาง ที่ดิน 80 ตร.ว. พื้นที่ใช้สอยรวม 130 ตร.ม. ที่จอดรถ 2 คัน 35 ตร.ม. ใกล้ห้าง ศูนย์ราชการ และสิ่งอำนวยความสะดวก">
+<meta property="og:title" content="ช่วยประหยัด — บ้านเดี่ยวชั้นเดียวพร้อมอยู่ เมืองลำปาง">
+<meta property="og:description" content="ที่ดิน 80 ตร.ว. · พื้นที่ใช้สอยรวม 130 ตร.ม. · จอดรถ 2 คัน 35 ตร.ม. · ทำเลเมืองลำปาง">
+<meta property="og:image" content="assets/img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{
+  --cream:#f4f8fc;
+  --sand:#e6eef8;
+  --terra:#1f5fa8;
+  --terra-dark:#16467e;
+  --clay:#16395f;
+  --olive:#3a6ea5;
+  --ink:#16263d;
+  --muted:#647488;
+  --line:#d3e0f0;
+  --gold:#5b9bd5;
+  --shadow:0 18px 50px -22px rgba(20,45,80,.5);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans Thai','Anuphan',system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-weight:700;line-height:1.22;letter-spacing:-.01em}
+.serif{font-family:'Anuphan',sans-serif;font-weight:700;letter-spacing:-.015em}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.eyebrow{
+  font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--terra);font-weight:600;margin-bottom:.6rem;
+}
+
+/* NAV */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,246,238,.82);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:.65rem}
+.brand .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--terra),var(--gold));
+  display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px -6px rgba(31,95,168,.6);flex:none}
+.brand .mark svg{width:21px;height:21px}
+.brand .wm{display:flex;flex-direction:column;line-height:1}
+.brand .wm b{font-family:'Sora',sans-serif;font-weight:800;font-size:1.18rem;letter-spacing:-.02em;color:var(--ink)}
+.brand .wm small{font-size:.6rem;letter-spacing:.32em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-top:3px}
+.menu{display:flex;gap:1.8rem;font-size:.95rem;font-weight:500}
+.menu a{color:var(--muted);transition:.2s}
+.menu a:hover{color:var(--terra)}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--terra);color:#fff;font-weight:600;
+  padding:.7rem 1.4rem;border-radius:999px;font-size:.95rem;
+  transition:.25s;border:none;cursor:pointer;
+}
+.btn:hover{background:var(--terra-dark);transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.ghost{background:transparent;color:var(--terra);border:1.5px solid var(--terra)}
+.btn.ghost:hover{background:var(--terra);color:#fff}
+.nav-toggle{display:none;background:none;border:none;font-size:1.6rem;color:var(--ink);cursor:pointer}
+
+/* HERO */
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(13,30,52,.30) 0%,rgba(13,30,52,.10) 38%,rgba(11,25,45,.82) 100%)}
+.hero-inner{padding:0 0 64px;color:#fff;max-width:720px}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.2rem);font-weight:700;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.hero p.lead{font-size:1.18rem;margin:1.1rem 0 1.8rem;color:#f4e9dc;max-width:560px;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(4px);padding:.4rem 1rem;border-radius:999px;font-size:.85rem;margin-bottom:1.2rem;font-weight:500}
+.hero-cta{display:flex;gap:.9rem;flex-wrap:wrap}
+.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.7)}
+.hero .btn.ghost:hover{background:#fff;color:var(--terra-dark)}
+.price-tag{position:absolute;top:100px;right:24px;z-index:2;background:var(--cream);
+  border-radius:16px;padding:1rem 1.4rem;box-shadow:var(--shadow);text-align:right}
+.price-tag small{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.05em}
+.price-tag b{font-size:1.5rem;color:var(--terra-dark);font-family:'Sora',sans-serif;font-weight:800;letter-spacing:-.02em}
+
+/* QUICK STATS */
+.stats{background:var(--sand);border-bottom:1px solid var(--line)}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.stat{background:var(--sand);padding:1.8rem 1rem;text-align:center}
+.stat .num{font-family:'Sora',sans-serif;font-size:2.1rem;color:var(--terra-dark);font-weight:800;letter-spacing:-.02em}
+.stat .lbl{font-size:.9rem;color:var(--muted);margin-top:.2rem}
+
+/* SECTION */
+section{padding:84px 0}
+.section-head{max-width:680px;margin-bottom:2.6rem}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.section-head h2{font-size:clamp(1.8rem,3.6vw,2.7rem);color:var(--ink)}
+.section-head p{color:var(--muted);margin-top:.7rem;font-size:1.05rem}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.about-img{position:relative}
+.about-img img{border-radius:var(--radius);box-shadow:var(--shadow);width:100%;aspect-ratio:4/3;object-fit:cover}
+.about-img .tag2{position:absolute;bottom:-18px;left:-18px;background:var(--terra);color:#fff;
+  padding:.8rem 1.2rem;border-radius:14px;font-weight:600;box-shadow:var(--shadow);font-size:.95rem}
+.feat-list{list-style:none;margin-top:1.4rem;display:grid;gap:.9rem}
+.feat-list li{display:flex;gap:.8rem;align-items:flex-start}
+.feat-list .ic{flex:none;width:30px;height:30px;border-radius:9px;background:var(--sand);color:var(--terra);
+  display:grid;place-items:center;font-weight:700}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;grid-auto-rows:200px}
+.gallery figure{overflow:hidden;border-radius:14px;cursor:pointer;position:relative;background:var(--sand)}
+.gallery figure img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.gallery figure:hover img{transform:scale(1.07)}
+.gallery figure figcaption{position:absolute;left:0;bottom:0;right:0;padding:.7rem .9rem;color:#fff;
+  font-size:.85rem;font-weight:500;background:linear-gradient(transparent,rgba(0,0,0,.65));opacity:0;transition:.3s}
+.gallery figure:hover figcaption{opacity:1}
+.g-a{grid-column:span 6;grid-row:span 2}
+.g-b{grid-column:span 3;grid-row:span 1}
+.g-c{grid-column:span 3;grid-row:span 1}
+.g-d{grid-column:span 4;grid-row:span 1}
+.g-e{grid-column:span 4;grid-row:span 1}
+.g-f{grid-column:span 4;grid-row:span 1}
+
+/* ATMOSPHERE GALLERY */
+.atmo-sub{font-size:.95rem;font-weight:600;color:var(--terra-dark);margin:0 0 1rem;display:flex;align-items:center;gap:.5rem}
+.atmo-sub::before{content:"";width:26px;height:2px;background:var(--terra);border-radius:2px}
+.atmo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-bottom:2.2rem}
+.atmo-grid figure{position:relative;overflow:hidden;border-radius:14px;cursor:pointer;aspect-ratio:4/3;background:var(--sand)}
+.atmo-grid img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.atmo-grid figure:hover img{transform:scale(1.07)}
+.atmo-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:.7rem .9rem;color:#fff;font-size:.85rem;
+  font-weight:500;background:linear-gradient(transparent,rgba(0,0,0,.66));opacity:0;transition:.3s}
+.atmo-grid figure:hover figcaption{opacity:1}
+
+/* PLANS */
+.plans{background:var(--sand)}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.plan-card{background:var(--cream);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow)}
+.plan-card img{border-radius:12px;width:100%;background:#fff}
+.plan-card h3{margin-top:1rem;font-size:1.1rem}
+.plan-card p{color:var(--muted);font-size:.92rem}
+
+/* TIMELINE / CONSTRUCTION */
+.timeline{position:relative}
+.tl-track{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.tl-step{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 10px 30px -20px rgba(20,45,80,.4);transition:.3s}
+.tl-step:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.tl-step img{width:100%;height:170px;object-fit:cover}
+.tl-step .body{padding:1rem 1.1rem 1.3rem}
+.tl-step .ph{font-size:.75rem;letter-spacing:.12em;color:var(--terra);font-weight:600;text-transform:uppercase}
+.tl-step h3{font-size:1.05rem;margin:.25rem 0 .35rem}
+.tl-step p{font-size:.88rem;color:var(--muted)}
+
+/* CTA band */
+.cta-band{background:linear-gradient(120deg,var(--clay),var(--terra));color:#fff;border-radius:24px;
+  padding:3.2rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;box-shadow:var(--shadow)}
+.cta-band h2{font-size:1.9rem;max-width:560px}
+.cta-band .btn{background:#fff;color:var(--terra-dark)}
+.cta-band .btn:hover{background:var(--cream)}
+
+/* LOCATION */
+.location{background:var(--sand)}
+.loc-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:1.8rem;align-items:stretch}
+.map-card{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#fff;position:relative;min-height:360px}
+#facmap,.gmap{width:100%;height:100%;min-height:380px;border:0;display:block}
+.map-card .map-label{position:absolute;top:12px;left:12px;z-index:500;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(4px);padding:.4rem .8rem;border-radius:999px;font-size:.78rem;font-weight:600;color:var(--terra-dark);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.loc-side{display:flex;flex-direction:column}
+.addr-card{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;margin-bottom:1rem}
+.addr-card .pin{font-size:1.4rem}
+.addr-card h3{font-size:1.05rem;display:flex;align-items:center;gap:.5rem}
+.addr-card p{color:var(--muted);font-size:.92rem;margin:.35rem 0 .9rem}
+.addr-card .map-btns{display:flex;gap:.6rem;flex-wrap:wrap}
+.addr-card .map-btns a{font-size:.85rem;padding:.55rem 1rem}
+.fac-list{list-style:none;display:grid;gap:.55rem}
+.fac{display:flex;align-items:center;gap:.85rem;background:var(--cream);border:1px solid var(--line);
+  border-radius:13px;padding:.7rem .9rem;transition:.2s}
+.fac:hover{border-color:var(--terra);transform:translateX(3px)}
+.fac .fic{flex:none;width:38px;height:38px;border-radius:10px;background:var(--sand);display:grid;place-items:center;font-size:1.15rem}
+.fac .ft{flex:1}
+.fac .ft b{font-size:.95rem;display:block}
+.fac .ft small{color:var(--muted);font-size:.78rem}
+.fac .dist{font-family:'Sora',sans-serif;font-weight:700;color:var(--terra-dark);font-size:.95rem;white-space:nowrap}
+.loc-note{font-size:.78rem;color:var(--muted);margin-top:.8rem;text-align:center}
+.leaflet-popup-content{font-family:'IBM Plex Sans Thai',sans-serif;font-size:.9rem}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.contact-card{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.6rem;margin-bottom:1rem;display:flex;gap:1rem;align-items:center}
+.contact-card .ic{flex:none;width:46px;height:46px;border-radius:12px;background:var(--sand);color:var(--terra);display:grid;place-items:center;font-size:1.2rem}
+.contact-card small{color:var(--muted);display:block;font-size:.82rem}
+.contact-card b{font-size:1.05rem}
+form{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem}
+form label{font-size:.88rem;font-weight:500;display:block;margin:.9rem 0 .35rem}
+form input,form textarea{width:100%;padding:.75rem .9rem;border:1.5px solid var(--line);border-radius:10px;
+  font-family:inherit;font-size:.95rem;background:#fff;transition:.2s}
+form input:focus,form textarea:focus{outline:none;border-color:var(--terra)}
+form .btn{width:100%;justify-content:center;margin-top:1.3rem}
+
+/* FOOTER */
+footer{background:var(--ink);color:#c2d2e6;padding:48px 0 26px;font-size:.92rem}
+footer .f-grid{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-bottom:2rem}
+footer a:hover{color:#fff}
+footer .copy{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;color:#8fa3bd;font-size:.85rem;text-align:center}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;background:rgba(30,22,16,.92);z-index:100;display:none;align-items:center;justify-content:center;padding:30px}
+.lb.open{display:flex}
+.lb img{max-width:92vw;max-height:86vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb .x{position:absolute;top:22px;right:30px;color:#fff;font-size:2.4rem;cursor:pointer;line-height:1}
+.lb .nav-btn{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:2.6rem;cursor:pointer;
+  background:rgba(255,255,255,.12);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;border:none;user-select:none}
+.lb .prev{left:22px}.lb .next{right:22px}
+
+.reveal{opacity:0;transform:translateY(28px);transition:.7s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:880px){
+  .menu,.nav .btn{display:none}
+  .nav-toggle{display:block}
+  .menu.show{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--cream);
+    padding:1rem 22px;gap:1rem;border-bottom:1px solid var(--line)}
+  .stats .grid{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:1fr}
+  .plan-grid{grid-template-columns:1fr}
+  .tl-track{grid-template-columns:1fr 1fr}
+  .loc-grid{grid-template-columns:1fr}
+  .contact{grid-template-columns:1fr}
+  .gallery{grid-auto-rows:150px}
+  .price-tag{top:80px;right:14px;padding:.7rem 1rem}
+  .price-tag b{font-size:1.25rem}
+}
+@media(max-width:540px){
+  .tl-track{grid-template-columns:1fr}
+  .g-a{grid-column:span 12;grid-row:span 2}
+  .g-b,.g-c,.g-d,.g-e,.g-f{grid-column:span 6}
+  .cta-band{padding:2rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#home" class="brand">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/><path d="M12 14.5c1.2 0 2-.6 2-1.4 0-1.6-3.6-.9-3.6-2.5 0-.7.7-1.2 1.6-1.2"/><path d="M12 8.4v6.8"/></svg></span>
+      <span class="wm"><b>ช่วยประหยัด</b><small>Baan · Lampang</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#about">จุดเด่น</a>
+      <a href="#gallery">แกลเลอรี</a>
+      <a href="#atmosphere">บรรยากาศ</a>
+      <a href="#plan">ผังบ้าน</a>
+      <a href="#location">ทำเล</a>
+      <a href="#progress">ขั้นตอนก่อสร้าง</a>
+      <a href="#contact">ติดต่อ</a>
+    </nav>
+    <a href="#contact" class="btn">นัดชมบ้าน</a>
+    <button class="nav-toggle" id="toggle">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <img class="bg" src="assets/img/hero.jpg" alt="บ้านเดี่ยวชั้นเดียวสไตล์โมเดิร์น">
+  <div class="price-tag">
+    <small>ราคา</small>
+    <b>2.1 ล้านบาท</b>
+  </div>
+  <div class="wrap hero-inner">
+    <span class="badge">บ้านเดี่ยวชั้นเดียว · พร้อมอยู่ · เมืองลำปาง</span>
+    <h1 class="serif">ชีวิตง่ายขึ้น<br>ที่ลำปาง</h1>
+    <p class="lead">บ้านเดี่ยวฟังก์ชันครบ ตอบโจทย์ทุกไลฟ์สไตล์ — ชั้นเดียว พร้อมที่จอดรถ 2 คัน ใกล้ห้าง ศูนย์ราชการ และโรงพยาบาล</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn">นัดชมบ้านจริง</a>
+      <a href="#gallery" class="btn ghost">ดูภาพทั้งหมด</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" style="padding:0">
+  <div class="wrap" style="padding:0 22px">
+    <div class="grid">
+      <div class="stat"><div class="num">80</div><div class="lbl">ที่ดิน (ตร.ว.)</div></div>
+      <div class="stat"><div class="num">130</div><div class="lbl">พื้นที่ใช้สอย (ตร.ม.)</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">ที่จอดรถ (35 ตร.ม.)</div></div>
+      <div class="stat"><div class="num">1</div><div class="lbl">ชั้น · อยู่สบาย</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / FEATURES -->
+<section id="about">
+  <div class="wrap about">
+    <div class="about-img reveal">
+      <img src="assets/img/ext-1.jpg" alt="บ้านสไตล์โมเดิร์นพร้อมสวน">
+      <span class="tag2">ออกแบบเพื่อการอยู่จริง</span>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">เกี่ยวกับบ้านหลังนี้</div>
+      <h2 class="serif">บ้านชั้นเดียวที่ลงตัวทั้งพื้นที่และความรู้สึก</h2>
+      <p style="color:var(--muted);margin-top:.8rem">บ้านเดี่ยวชั้นเดียวบนที่ดิน 80 ตารางวา จัดสรรพื้นที่ใช้สอยรวม 130 ตารางเมตรอย่างคุ้มค่า เปิดรับแสงและลมธรรมชาติ โทนวัสดุอบอุ่น เหมาะกับครอบครัวที่อยากได้ความเป็นส่วนตัวและการดูแลที่ง่าย</p>
+      <ul class="feat-list">
+        <li><span class="ic">✓</span><div><b>ที่ดิน 80 ตร.ว.</b> — มีพื้นที่สวนรอบบ้าน ต่อเติมได้ในอนาคต</div></li>
+        <li><span class="ic">✓</span><div><b>พื้นที่ใช้สอยรวม 130 ตร.ม.</b> — ฟังก์ชันครบ ห้องโปร่ง ไม่อึดอัด</div></li>
+        <li><span class="ic">✓</span><div><b>ที่จอดรถ 2 คัน 35 ตร.ม.</b> — มีหลังคาคลุม กันแดดกันฝน</div></li>
+        <li><span class="ic">✓</span><div><b>ชั้นเดียว</b> — เดินสะดวก ปลอดภัย เหมาะทุกวัย</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="padding-top:30px">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">แกลเลอรี</div>
+      <h2 class="serif">มุมมองรอบบ้าน</h2>
+      <p>ภาพจำลองการออกแบบ (3D Render) — คลิกที่ภาพเพื่อดูขนาดเต็ม</p>
+    </div>
+    <div class="gallery reveal">
+      <figure class="g-a" data-full="assets/img/ext-2.jpg"><img src="assets/img/ext-2.jpg" alt="หน้าบ้านและที่จอดรถ"><figcaption>หน้าบ้าน · ที่จอดรถ 2 คัน</figcaption></figure>
+      <figure class="g-b" data-full="assets/img/ext-3.jpg"><img src="assets/img/ext-3.jpg" alt="มุมด้านข้างบ้าน"><figcaption>มุมด้านข้าง</figcaption></figure>
+      <figure class="g-c" data-full="assets/img/ext-4.jpg"><img src="assets/img/ext-4.jpg" alt="สวนและระเบียง"><figcaption>สวน · ระเบียง</figcaption></figure>
+      <figure class="g-d" data-full="assets/img/int-1.jpg"><img src="assets/img/int-1.jpg" alt="ห้องนั่งเล่น"><figcaption>ห้องนั่งเล่น</figcaption></figure>
+      <figure class="g-e" data-full="assets/img/int-3.jpg"><img src="assets/img/int-3.jpg" alt="ห้องครัว"><figcaption>ครัว · รับประทานอาหาร</figcaption></figure>
+      <figure class="g-f" data-full="assets/img/int-5.jpg"><img src="assets/img/int-5.jpg" alt="ห้องนอน"><figcaption>ห้องนอน</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ATMOSPHERE -->
+<section id="atmosphere" style="padding-top:30px">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">บรรยากาศ</div>
+      <h2 class="serif">บรรยากาศบ้าน &amp; รอบบ้าน</h2>
+      <p>ภาพจำลองบรรยากาศการอยู่อาศัยจริง (3D Render) — คลิกที่ภาพเพื่อดูขนาดเต็ม</p>
+    </div>
+    <div class="reveal">
+      <p class="atmo-sub">บรรยากาศภายในบ้าน</p>
+      <div class="atmo-grid">
+        <figure data-full="assets/img/atmo-1.jpg"><img src="assets/img/atmo-1.jpg" alt="ห้องนั่งเล่น" loading="lazy"><figcaption>ห้องนั่งเล่น</figcaption></figure>
+        <figure data-full="assets/img/atmo-2.jpg"><img src="assets/img/atmo-2.jpg" alt="นั่งเล่นเชื่อมรับประทานอาหาร" loading="lazy"><figcaption>นั่งเล่น · รับประทานอาหาร</figcaption></figure>
+        <figure data-full="assets/img/atmo-3.jpg"><img src="assets/img/atmo-3.jpg" alt="ห้องนั่งเล่นเปิดมุมมองสวน" loading="lazy"><figcaption>เปิดมุมมองสู่สวน</figcaption></figure>
+        <figure data-full="assets/img/atmo-5.jpg"><img src="assets/img/atmo-5.jpg" alt="ห้องนั่งเล่นโทนโมเดิร์น" loading="lazy"><figcaption>มุมพักผ่อนโทนโมเดิร์น</figcaption></figure>
+        <figure data-full="assets/img/atmo-4.jpg"><img src="assets/img/atmo-4.jpg" alt="ทางเดินภายในบ้าน" loading="lazy"><figcaption>ทางเดินภายในบ้าน</figcaption></figure>
+      </div>
+      <p class="atmo-sub">บรรยากาศรอบบ้าน · ระเบียง · สวน</p>
+      <div class="atmo-grid">
+        <figure data-full="assets/img/atmo-6.jpg"><img src="assets/img/atmo-6.jpg" alt="หน้าบ้านและที่จอดรถ" loading="lazy"><figcaption>หน้าบ้าน · ที่จอดรถ</figcaption></figure>
+        <figure data-full="assets/img/atmo-7.jpg"><img src="assets/img/atmo-7.jpg" alt="หน้าบ้านและสวน" loading="lazy"><figcaption>หน้าบ้าน · สวนหน้าบ้าน</figcaption></figure>
+        <figure data-full="assets/img/atmo-8.jpg"><img src="assets/img/atmo-8.jpg" alt="ระเบียงนั่งเล่น" loading="lazy"><figcaption>ระเบียงนั่งเล่น</figcaption></figure>
+        <figure data-full="assets/img/atmo-9.jpg"><img src="assets/img/atmo-9.jpg" alt="ระเบียงพักผ่อนริมสวน" loading="lazy"><figcaption>ระเบียงพักผ่อนริมสวน</figcaption></figure>
+        <figure data-full="assets/img/atmo-10.jpg"><img src="assets/img/atmo-10.jpg" alt="มุมสวนรอบบ้าน" loading="lazy"><figcaption>มุมสวนรอบบ้าน</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="plan" class="plans">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">ผังบ้าน</div>
+      <h2 class="serif">การจัดวางพื้นที่</h2>
+      <p>ผังแสดงการแบ่งพื้นที่ใช้สอยภายในบ้าน</p>
+    </div>
+    <div class="plan-grid">
+      <div class="plan-card reveal" data-full="assets/img/plan-1.jpg" style="cursor:pointer">
+        <img src="assets/img/plan-1.jpg" alt="ผังพื้นบ้าน">
+        <h3>ผังพื้น (Floor Plan)</h3>
+        <p>การจัดวางห้องและพื้นที่ใช้สอยรวม 130 ตร.ม.</p>
+      </div>
+      <div class="plan-card reveal" data-full="assets/img/plan-2.jpg" style="cursor:pointer">
+        <img src="assets/img/plan-2.jpg" alt="ผังหลังคา/ภาพรวม">
+        <h3>ผังภาพรวมที่ดิน</h3>
+        <p>ตำแหน่งบ้าน ที่จอดรถ และพื้นที่สวนบนที่ดิน 80 ตร.ว.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" class="location">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">ทำเล</div>
+      <h2 class="serif">ที่ตั้ง &amp; สิ่งอำนวยความสะดวกใกล้เคียง</h2>
+      <p>ทำเลเมืองลำปาง เดินทางสะดวก ใกล้ห้างสรรพสินค้า ศูนย์ราชการ โรงพยาบาล สนามบิน และสถานศึกษา</p>
+    </div>
+    <div class="loc-grid">
+      <div class="map-card reveal">
+        <span class="map-label">📍 ตำแหน่งบ้าน</span>
+        <iframe class="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=18.2157356,99.4938573&z=16&hl=th&output=embed"
+          title="ตำแหน่งบ้านช่วยประหยัด"></iframe>
+      </div>
+      <div class="loc-side reveal">
+        <div class="addr-card">
+          <h3><span class="pin">🏠</span> บ้านช่วยประหยัด</h3>
+          <p>อ.เมืองลำปาง จ.ลำปาง<br>พิกัด 18.21574, 99.49386</p>
+          <div class="map-btns">
+            <a class="btn" target="_blank" rel="noopener"
+               href="https://www.google.com/maps/dir/?api=1&destination=18.2157356,99.4938573">🧭 นำทาง</a>
+            <a class="btn ghost" target="_blank" rel="noopener"
+               href="https://www.google.com/maps/place/18.2157356,99.4938573/@18.2157356,99.4938573,16z">เปิดใน Google Maps</a>
+          </div>
+        </div>
+        <ul class="fac-list">
+          <li class="fac"><span class="fic">🎓</span><span class="ft"><b>ม.ราชภัฏลำปาง</b><small>สถานศึกษา</small></span><span class="dist">2.2 กม.</span></li>
+          <li class="fac"><span class="fic">✈️</span><span class="ft"><b>สนามบินลำปาง</b><small>การเดินทาง</small></span><span class="dist">6.2 กม.</span></li>
+          <li class="fac"><span class="fic">🚆</span><span class="ft"><b>สถานีรถไฟนครลำปาง</b><small>การเดินทาง</small></span><span class="dist">7.3 กม.</span></li>
+          <li class="fac"><span class="fic">🛍️</span><span class="ft"><b>เซ็นทรัลพลาซา ลำปาง</b><small>ห้างสรรพสินค้า</small></span><span class="dist">7.4 กม.</span></li>
+          <li class="fac"><span class="fic">🏥</span><span class="ft"><b>โรงพยาบาลลำปาง</b><small>การแพทย์</small></span><span class="dist">8.0 กม.</span></li>
+          <li class="fac"><span class="fic">🏛️</span><span class="ft"><b>ศูนย์ราชการ / ศาลากลางจังหวัด</b><small>หน่วยงานราชการ</small></span><span class="dist">8.0 กม.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="map-card reveal" style="margin-top:1.8rem;min-height:420px">
+      <span class="map-label">🗺️ แผนที่สิ่งอำนวยความสะดวก (คลิกที่หมุดเพื่อดูรายละเอียด)</span>
+      <div id="facmap"></div>
+    </div>
+    <p class="loc-note">* ระยะทางเป็นเส้นตรงโดยประมาณจากพิกัดบ้าน ใช้ประกอบการพิจารณาเท่านั้น ระยะขับรถจริงอาจมากกว่านี้</p>
+  </div>
+</section>
+
+<!-- CONSTRUCTION PROGRESS -->
+<section id="progress">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">ความคืบหน้า</div>
+      <h2 class="serif">ขั้นตอนการก่อสร้าง</h2>
+      <p>บันทึกงานจริงจากหน้างาน ตั้งแต่เตรียมพื้นที่จนถึงงานโครงสร้าง</p>
+    </div>
+    <div class="tl-track">
+      <div class="tl-step reveal" data-full="assets/img/con-1.jpg"><img src="assets/img/con-1.jpg" alt="เตรียมพื้นที่"><div class="body"><div class="ph">ขั้นที่ 1</div><h3>เตรียมพื้นที่</h3><p>ปรับระดับและเคลียร์พื้นที่ก่อสร้าง</p></div></div>
+      <div class="tl-step reveal" data-full="assets/img/con-2.jpg"><img src="assets/img/con-2.jpg" alt="ถมดิน"><div class="body"><div class="ph">ขั้นที่ 2</div><h3>ถมและบดอัดดิน</h3><p>ถมดินปรับระดับให้ได้ความสูงที่ออกแบบ</p></div></div>
+      <div class="tl-step reveal" data-full="assets/img/con-4.jpg"><img src="assets/img/con-4.jpg" alt="วางผังฐานราก"><div class="body"><div class="ph">ขั้นที่ 3</div><h3>วางผัง & ขุดหลุมฐานราก</h3><p>กำหนดตำแหน่งเสาเข็มและฐานรากตามแบบ</p></div></div>
+      <div class="tl-step reveal" data-full="assets/img/con-7.jpg"><img src="assets/img/con-7.jpg" alt="ผูกเหล็กฐานราก"><div class="body"><div class="ph">ขั้นที่ 4</div><h3>ผูกเหล็กฐานราก</h3><p>ประกอบเหล็กเสริมและเข้าแบบหล่อ</p></div></div>
+      <div class="tl-step reveal" data-full="assets/img/con-5.jpg"><img src="assets/img/con-5.jpg" alt="เหล็กเสริมเสา"><div class="body"><div class="ph">ขั้นที่ 5</div><h3>ตั้งเหล็กเสาตอม่อ</h3><p>เตรียมเหล็กเสริมเสาและคานคอดิน</p></div></div>
+      <div class="tl-step reveal" data-full="assets/img/con-6.jpg"><img src="assets/img/con-6.jpg" alt="เทคอนกรีต"><div class="body"><div class="ph">ขั้นที่ 6</div><h3>เทคอนกรีตฐานราก</h3><p>เทคอนกรีตด้วยรถโม่ ควบคุมคุณภาพตามมาตรฐาน</p></div></div>
+      <div class="tl-step reveal" data-full="assets/img/con-3.jpg"><img src="assets/img/con-3.jpg" alt="งานโครงสร้าง"><div class="body"><div class="ph">ขั้นที่ 7</div><h3>งานโครงสร้างส่วนล่าง</h3><p>ดำเนินงานเสา–คานต่อเนื่องตามแผน</p></div></div>
+      <div class="tl-step reveal" data-full="assets/img/con-8.jpg"><img src="assets/img/con-8.jpg" alt="ภาพรวมหน้างาน"><div class="body"><div class="ph">ขั้นที่ 8</div><h3>ภาพรวมหน้างาน</h3><p>ความคืบหน้าโดยรวมของแปลงก่อสร้าง</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2 class="serif">สนใจบ้านหลังนี้? นัดเข้าชมบ้านจริงได้เลย</h2>
+      <a href="#contact" class="btn">ติดต่อเจ้าของบ้าน</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:30px">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">ติดต่อ</div>
+      <h2 class="serif">นัดชม / สอบถามรายละเอียด</h2>
+      <p>กรอกข้อมูลเพื่อให้เราติดต่อกลับ หรือทักหาเราได้ทุกช่องทาง</p>
+    </div>
+    <div class="contact">
+      <div class="reveal">
+        <a class="contact-card" href="tel:0850509261"><span class="ic">📞</span><div><small>โทร · คุณปาริชาติ</small><b>085-050-9261</b></div></a>
+        <a class="contact-card" href="https://line.me/R/ti/p/@549ympfv" target="_blank" rel="noopener"><span class="ic">💬</span><div><small>LINE · บุญช่วย.service</small><b>@549ympfv</b></div></a>
+        <a class="contact-card" href="https://www.facebook.com/share/1HmvR7MTmg/" target="_blank" rel="noopener"><span class="ic">📘</span><div><small>Facebook</small><b>ดูเพจ / ทักแชท</b></div></a>
+        <div class="contact-card"><span class="ic">📍</span><div><small>ที่ตั้งโครงการ</small><b>อ.เมืองลำปาง จ.ลำปาง</b></div></div>
+      </div>
+      <!-- เปลี่ยน YOUR_FORM_ID เป็นรหัสฟอร์มจาก Formspree (ดูวิธีใน README) -->
+      <form id="leadForm" class="reveal" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <label>ชื่อ-นามสกุล</label>
+        <input type="text" name="name" placeholder="ชื่อของคุณ" required>
+        <label>เบอร์โทร / LINE</label>
+        <input type="text" name="contact" placeholder="ช่องทางติดต่อกลับ" required>
+        <label>ข้อความ</label>
+        <textarea name="message" rows="4" placeholder="สนใจนัดชมบ้านวันไหน หรือสอบถามอะไรเพิ่มเติม"></textarea>
+        <input type="hidden" name="_subject" value="ลูกค้าสนใจบ้านช่วยประหยัด (จากเว็บไซต์)">
+        <button class="btn" type="submit">ส่งข้อมูลให้ติดต่อกลับ</button>
+        <p id="formMsg" style="display:none;margin-top:.9rem;font-size:.9rem;font-weight:500"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.35rem;color:#fff;margin-bottom:.5rem">ช่วยประหยัด</div>
+        <p style="max-width:320px;color:#aebfd5">บ้านเดี่ยวชั้นเดียวสไตล์โมเดิร์น พร้อมอยู่ ทำเลเมืองลำปาง ออกแบบเพื่อการอยู่อาศัยจริง</p>
+      </div>
+      <div>
+        <b style="color:#fff;display:block;margin-bottom:.6rem">เมนู</b>
+        <a href="#about" style="display:block;margin-bottom:.3rem">จุดเด่น</a>
+        <a href="#gallery" style="display:block;margin-bottom:.3rem">แกลเลอรี</a>
+        <a href="#location" style="display:block;margin-bottom:.3rem">ทำเล</a>
+        <a href="#progress" style="display:block;margin-bottom:.3rem">ขั้นตอนก่อสร้าง</a>
+        <a href="#contact" style="display:block">ติดต่อ</a>
+      </div>
+      <div>
+        <b style="color:#fff;display:block;margin-bottom:.6rem">รายละเอียด</b>
+        <span style="display:block;margin-bottom:.3rem">ราคา 2.1 ล้านบาท</span>
+        <span style="display:block;margin-bottom:.3rem">ที่ดิน 80 ตร.ว.</span>
+        <span style="display:block;margin-bottom:.3rem">พื้นที่ใช้สอยรวม 130 ตร.ม.</span>
+        <span style="display:block">ที่จอดรถ 2 คัน 35 ตร.ม.</span>
+      </div>
+    </div>
+    <div class="copy">© 2026 ช่วยประหยัด · เมืองลำปาง · ภาพ 3D Render เพื่อประกอบการนำเสนอ อาจแตกต่างจากงานจริง</div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb">
+  <span class="x" id="lbClose">&times;</span>
+  <button class="nav-btn prev" id="lbPrev">&#8249;</button>
+  <img id="lbImg" src="" alt="">
+  <button class="nav-btn next" id="lbNext">&#8250;</button>
+</div>
+
+<script>
+// mobile menu
+const tg=document.getElementById('toggle'),mn=document.getElementById('menu');
+tg.addEventListener('click',()=>mn.classList.toggle('show'));
+mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mn.classList.remove('show')));
+
+// reveal on scroll
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// lightbox
+const items=[...document.querySelectorAll('[data-full]')];
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+let idx=0;
+function open(i){idx=i;lbImg.src=items[i].dataset.full;lb.classList.add('open');document.body.style.overflow='hidden';}
+function close(){lb.classList.remove('open');document.body.style.overflow='';}
+function step(d){idx=(idx+d+items.length)%items.length;lbImg.src=items[idx].dataset.full;}
+items.forEach((el,i)=>el.addEventListener('click',()=>open(i)));
+document.getElementById('lbClose').addEventListener('click',close);
+document.getElementById('lbPrev').addEventListener('click',e=>{e.stopPropagation();step(-1)});
+document.getElementById('lbNext').addEventListener('click',e=>{e.stopPropagation();step(1)});
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+
+// header shadow on scroll
+addEventListener('scroll',()=>{document.querySelector('header').style.boxShadow=scrollY>10?'0 6px 24px -16px rgba(20,45,80,.5)':'none'});
+
+// contact form -> Formspree (AJAX, ไม่เด้งออกจากหน้า)
+var lf=document.getElementById('leadForm');
+if(lf){lf.addEventListener('submit',function(e){
+  e.preventDefault();
+  var btn=lf.querySelector('button'), msg=document.getElementById('formMsg');
+  function show(t,c){msg.style.display='block';msg.style.color=c;msg.textContent=t;}
+  if(lf.action.indexOf('YOUR_FORM_ID')>-1){show('⚠️ ยังไม่ได้ตั้งค่า Formspree — ดูวิธีในไฟล์ README','#c0392b');return;}
+  btn.disabled=true; var old=btn.textContent; btn.textContent='กำลังส่ง...';
+  fetch(lf.action,{method:'POST',body:new FormData(lf),headers:{'Accept':'application/json'}})
+  .then(function(r){
+    if(r.ok){lf.reset();btn.textContent='ส่งข้อมูลแล้ว ✓';show('ขอบคุณครับ ทางเราจะติดต่อกลับโดยเร็วที่สุด','#1f7a44');}
+    else{r.json().then(function(d){show((d.errors&&d.errors[0]&&d.errors[0].message)||'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง','#c0392b');});btn.disabled=false;btn.textContent=old;}
+  })
+  .catch(function(){btn.disabled=false;btn.textContent=old;show('ส่งไม่สำเร็จ ลองใหม่ หรือทักไลน์ @549ympfv','#c0392b');});
+});}
+</script>
+
+<!-- Leaflet (interactive facilities map, no API key) -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+  if(typeof L==='undefined'){return;}
+  var home=[18.2157356,99.4938573];
+  var facs=[
+    {n:'ม.ราชภัฏลำปาง',c:[18.234385,99.487220],d:'2.2 กม.',i:'🎓'},
+    {n:'สนามบินลำปาง',c:[18.270933,99.504167],d:'6.2 กม.',i:'✈️'},
+    {n:'สถานีรถไฟนครลำปาง',c:[18.27889,99.47333],d:'7.3 กม.',i:'🚆'},
+    {n:'เซ็นทรัลพลาซา ลำปาง',c:[18.28263,99.4953],d:'7.4 กม.',i:'🛍️'},
+    {n:'โรงพยาบาลลำปาง',c:[18.286464,99.506049],d:'8.0 กม.',i:'🏥'},
+    {n:'ศูนย์ราชการ / ศาลากลางจังหวัด',c:[18.2876,99.4925],d:'8.0 กม.',i:'🏛️'}
+  ];
+  var built=false;
+  function pin(emoji,bg){return L.divIcon({className:'',html:'<div style="width:34px;height:34px;border-radius:50% 50% 50% 0;background:'+bg+';transform:rotate(-45deg);box-shadow:0 3px 8px rgba(0,0,0,.35);display:grid;place-items:center"><span style="transform:rotate(45deg);font-size:16px">'+emoji+'</span></div>',iconSize:[34,34],iconAnchor:[17,32],popupAnchor:[0,-30]});}
+  function build(){
+    if(built)return; built=true;
+    var map=L.map('facmap',{scrollWheelZoom:false}).setView([18.252,99.497],12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+    var grp=[];
+    L.marker(home,{icon:pin('🏠','#1f5fa8')}).addTo(map).bindPopup('<b>บ้านช่วยประหยัด</b><br>อ.เมืองลำปาง จ.ลำปาง');
+    grp.push(home);
+    facs.forEach(function(f){
+      L.marker(f.c,{icon:pin(f.i,'#3a6ea5')}).addTo(map).bindPopup('<b>'+f.n+'</b><br>ห่างจากบ้าน '+f.d);
+      grp.push(f.c);
+    });
+    map.fitBounds(grp,{padding:[40,40]});
+    setTimeout(function(){map.invalidateSize()},200);
+  }
+  var sec=document.getElementById('facmap');
+  if('IntersectionObserver' in window){
+    var mo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){build();mo.disconnect();}})},{threshold:.05});
+    mo.observe(sec);
+  } else { build(); }
+})();
+</script>
+</body>
+</html>
