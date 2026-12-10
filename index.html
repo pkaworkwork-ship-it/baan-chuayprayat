@@ -354,6 +354,7 @@ form input.plain{padding-left:.9rem}
 .sp-facts span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.4rem 1rem;font-size:.88rem}
 .sp-cta{text-align:center;margin-top:1.4rem}
 @media(max-width:880px){.sp-grid{grid-template-columns:1fr}}
+img,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 </style>
 </head>
 <body>
@@ -579,7 +580,7 @@ form input.plain{padding-left:.9rem}
       <figure class="prog reveal" data-full="assets/img/con-1.jpg"><img src="assets/img/con-1.jpg" alt="เตรียมพื้นที่ก่อสร้าง" loading="lazy"><span class="cap"><b>01</b>เตรียมพื้นที่ก่อสร้าง</span></figure>
       <figure class="prog reveal" data-full="assets/img/con-7.jpg"><img src="assets/img/con-7.jpg" alt="ผูกเหล็กฐานรากและเข้าแบบหล่อ" loading="lazy"><span class="cap"><b>02</b>ผูกเหล็กฐานรากและเข้าแบบหล่อ</span></figure>
       <figure class="prog reveal" data-full="assets/img/prog-01.jpg"><img src="assets/img/prog-01.jpg" alt="เทคอนกรีตฐานราก" loading="lazy"><span class="cap"><b>03</b>เทคอนกรีตฐานราก</span></figure>
-      <figure class="prog video reveal"><video src="assets/video/pour.mp4" poster="assets/video/pour-poster.jpg" controls muted playsinline preload="none"></video><span class="render-tag real-tag" style="top:12px;bottom:auto">วิดีโอหน้างานจริง</span></figure>
+      <figure class="prog video reveal"><video controlslist="nodownload" disablepictureinpicture src="assets/video/pour.mp4" poster="assets/video/pour-poster.jpg" controls muted playsinline preload="none"></video><span class="render-tag real-tag" style="top:12px;bottom:auto">วิดีโอหน้างานจริง</span></figure>
       <figure class="prog reveal" data-full="assets/img/prog-02.jpg"><img src="assets/img/prog-02.jpg" alt="วัดตรวจระยะเหล็กเสริมก่อนเทคอนกรีต" loading="lazy"><span class="cap"><b>04</b>วัดตรวจระยะเหล็กเสริมก่อนเทคอนกรีต</span></figure>
       <figure class="prog reveal" data-full="assets/img/prog-03.jpg"><img src="assets/img/prog-03.jpg" alt="หล่อเสาโครงสร้าง" loading="lazy"><span class="cap"><b>05</b>หล่อเสาโครงสร้าง</span></figure>
       <figure class="prog reveal" data-full="assets/img/prog-15.jpg"><img src="assets/img/prog-15.jpg" alt="โครงหลังคาเหล็กครบทั้งหลัง" loading="lazy"><span class="cap"><b>06</b>โครงหลังคาเหล็กครบทั้งหลัง</span></figure>
@@ -718,6 +719,9 @@ mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mn.classList.
 // reveal on scroll
 const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// block right-click / drag-save on images and video
+['contextmenu','dragstart'].forEach(t=>document.addEventListener(t,e=>{if(e.target.closest('img,video,#lb,.prog,[data-full]'))e.preventDefault()}));
 
 // lightbox
 const items=[...document.querySelectorAll('[data-full]')];
