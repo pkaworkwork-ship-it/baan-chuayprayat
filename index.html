@@ -343,6 +343,15 @@ form input.plain{padding-left:.9rem}
   .hero .render-tag{right:auto;left:14px;top:18px;bottom:auto}
 }
 @media(max-width:540px){ form .two{grid-template-columns:1fr} }
+.sp-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:1.4rem}
+.sp-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow-sm);cursor:pointer}
+.sp-card img{width:100%;border-radius:14px;display:block;background:#fff}
+.sp-card h3{margin:.9rem .3rem .2rem;font-size:1.05rem}
+.sp-card p{color:var(--muted);font-size:.9rem;padding:0 .3rem .2rem}
+.sp-facts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem;justify-content:center}
+.sp-facts span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.4rem 1rem;font-size:.88rem}
+.sp-cta{text-align:center;margin-top:1.4rem}
+@media(max-width:880px){.sp-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -358,6 +367,7 @@ form input.plain{padding-left:.9rem}
       <a href="#gallery">แกลเลอรี</a>
       <a href="#atmosphere">บรรยากาศ</a>
       <a href="#plan">ผังบ้าน</a>
+      <a href="#siteplan">ผังโครงการ</a>
       <a href="#location">ทำเล</a>
       <a href="#progress">ความคืบหน้า</a>
       <a href="#loan">คำนวณสินเชื่อ</a>
@@ -492,6 +502,31 @@ form input.plain{padding-left:.9rem}
         <p>ตำแหน่งบ้าน ที่จอดรถ และพื้นที่สวนบนที่ดิน 80 ตร.ว.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- SITE PLAN -->
+<section id="siteplan">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">ผังโครงการ</div>
+      <h2 class="serif">ผังขายที่ดินโครงการช่วยประหยัด</h2>
+      <p>ผังแบ่งแปลงที่ดินโดยรวมของโครงการ และตำแหน่งแปลงจากระบบ LandsMaps กรมที่ดิน · คลิกที่ภาพเพื่อดูขนาดเต็ม</p>
+    </div>
+    <div class="sp-grid">
+      <div class="sp-card reveal" data-full="assets/img/site-plan.jpg">
+        <img src="assets/img/site-plan.jpg" alt="ผังแบ่งแปลงที่ดินโครงการช่วยประหยัด" loading="lazy">
+        <h3>ผังแบ่งแปลงที่ดิน (โดยประมาณ)</h3>
+        <p>ขนาดแปลงตั้งแต่ 57–140 ตร.ว. ถนนภายในกว้าง 4–10 เมตร ผังนี้ใช้ประกอบการนำเสนอ แปลงจริงอ้างอิงตามโฉนด</p>
+      </div>
+      <div class="sp-card reveal" data-full="assets/img/site-sat.jpg">
+        <img src="assets/img/site-sat.jpg" alt="ตำแหน่งแปลงที่ดินจากระบบ LandsMaps" loading="lazy">
+        <h3>ตำแหน่งแปลงบนภาพถ่ายทางอากาศ</h3>
+        <p>หมุดแดงคือตำแหน่งแปลงบ้านหลังนี้ ใกล้ทางหลวง 1037 (ลำปาง–แม่ทะ) · ที่มา: LandsMaps กรมที่ดิน</p>
+      </div>
+    </div>
+    <div class="sp-facts reveal"><span>🏠 แปลงบ้านหลังนี้ 80 ตร.ว.</span><span>🛣️ ถนนภายในกว้าง 4–10 ม.</span><span>📐 แปลง 57–140 ตร.ว.</span></div>
+    <div class="sp-cta reveal"><a class="btn" target="_blank" rel="noopener" href="https://line.me/R/oaMessage/%40549ympfv/?%E0%B8%AA%E0%B8%AD%E0%B8%9A%E0%B8%96%E0%B8%B2%E0%B8%A1%E0%B9%81%E0%B8%9B%E0%B8%A5%E0%B8%87%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B8%87">สอบถามแปลงที่ดินที่ยังว่าง ทาง LINE</a></div>
   </div>
 </section>
 
