@@ -294,7 +294,9 @@ footer .copy{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;color:#
 .price-tag .apr{display:block;font-size:.76rem;color:var(--muted);margin-top:.15rem}
 .stats .grid{grid-template-columns:repeat(5,1fr)}
 /* progress gallery */
-.prog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.prog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:880px){.prog-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:540px){.prog-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
 .prog{position:relative;border-radius:18px;overflow:hidden;background:var(--sage-soft);cursor:pointer;aspect-ratio:4/3;margin:0}
 .prog img,.prog video{width:100%;height:100%;object-fit:cover;display:block;transition:.6s}
 .prog:hover img{transform:scale(1.05)}
@@ -575,26 +577,17 @@ form input.plain{padding-left:.9rem}
     </div>
     <div class="prog-grid">
       <figure class="prog reveal" data-full="assets/img/con-1.jpg"><img src="assets/img/con-1.jpg" alt="เตรียมพื้นที่ก่อสร้าง" loading="lazy"><span class="cap"><b>01</b>เตรียมพื้นที่ก่อสร้าง</span></figure>
-      <figure class="prog reveal" data-full="assets/img/con-4.jpg"><img src="assets/img/con-4.jpg" alt="วางผังและขุดฐานราก" loading="lazy"><span class="cap"><b>02</b>วางผังและขุดฐานราก</span></figure>
-      <figure class="prog reveal" data-full="assets/img/con-7.jpg"><img src="assets/img/con-7.jpg" alt="ผูกเหล็กฐานรากและเข้าแบบหล่อ" loading="lazy"><span class="cap"><b>03</b>ผูกเหล็กฐานรากและเข้าแบบหล่อ</span></figure>
-      <figure class="prog reveal" data-full="assets/img/prog-01.jpg"><img src="assets/img/prog-01.jpg" alt="เทคอนกรีตฐานราก" loading="lazy"><span class="cap"><b>04</b>เทคอนกรีตฐานราก</span></figure>
+      <figure class="prog reveal" data-full="assets/img/con-7.jpg"><img src="assets/img/con-7.jpg" alt="ผูกเหล็กฐานรากและเข้าแบบหล่อ" loading="lazy"><span class="cap"><b>02</b>ผูกเหล็กฐานรากและเข้าแบบหล่อ</span></figure>
+      <figure class="prog reveal" data-full="assets/img/prog-01.jpg"><img src="assets/img/prog-01.jpg" alt="เทคอนกรีตฐานราก" loading="lazy"><span class="cap"><b>03</b>เทคอนกรีตฐานราก</span></figure>
       <figure class="prog video reveal"><video src="assets/video/pour.mp4" poster="assets/video/pour-poster.jpg" controls muted playsinline preload="none"></video><span class="render-tag real-tag" style="top:12px;bottom:auto">วิดีโอหน้างานจริง</span></figure>
-      <figure class="prog reveal" data-full="assets/img/prog-02.jpg"><img src="assets/img/prog-02.jpg" alt="วัดตรวจระยะเหล็กเสริมก่อนเทคอนกรีต" loading="lazy"><span class="cap"><b>05</b>วัดตรวจระยะเหล็กเสริมก่อนเทคอนกรีต</span></figure>
-      <figure class="prog reveal" data-full="assets/img/prog-03.jpg"><img src="assets/img/prog-03.jpg" alt="หล่อเสาโครงสร้าง" loading="lazy"><span class="cap"><b>06</b>หล่อเสาโครงสร้าง</span></figure>
-      <figure class="prog reveal" data-full="assets/img/prog-04.jpg"><img src="assets/img/prog-04.jpg" alt="ก่อผนังอิฐและติดตั้งโครงหลังคาเหล็ก" loading="lazy"><span class="cap"><b>07</b>ก่อผนังอิฐและติดตั้งโครงหลังคาเหล็ก</span></figure>
-      <figure class="prog reveal" data-full="assets/img/prog-15.jpg"><img src="assets/img/prog-15.jpg" alt="โครงหลังคาเหล็กครบทั้งหลัง" loading="lazy"><span class="cap"><b>08</b>โครงหลังคาเหล็กครบทั้งหลัง</span></figure>
-      <figure class="prog reveal" data-full="assets/img/prog-05.jpg"><img src="assets/img/prog-05.jpg" alt="มุงหลังคา" loading="lazy"><span class="cap"><b>09</b>มุงหลังคา</span></figure>
-      <figure class="prog reveal" data-full="assets/img/prog-16.jpg"><img src="assets/img/prog-16.jpg" alt="มุงหลังคาเสร็จ" loading="lazy"><span class="cap"><b>10</b>มุงหลังคาเสร็จ</span></figure>
-      <figure class="prog reveal" data-full="assets/img/prog-06.jpg"><img src="assets/img/prog-06.jpg" alt="ก่อผนังภายใน" loading="lazy"><span class="cap"><b>11</b>ก่อผนังภายใน</span></figure>
-      <figure class="prog reveal" data-full="assets/img/prog-07.jpg"><img src="assets/img/prog-07.jpg" alt="ฉาบผนังภายใน" loading="lazy"><span class="cap"><b>12</b>ฉาบผนังภายใน</span></figure>
-      <figure class="prog reveal" data-full="assets/img/prog-08.jpg"><img src="assets/img/prog-08.jpg" alt="ฉาบผนังภายนอก" loading="lazy"><span class="cap"><b>13</b>ฉาบผนังภายนอก</span></figure>
-      <figure class="prog reveal" data-full="assets/img/prog-17.jpg"><img src="assets/img/prog-17.jpg" alt="ฉาบผนังภายนอกรอบบ้าน" loading="lazy"><span class="cap"><b>14</b>ฉาบผนังภายนอกรอบบ้าน</span></figure>
-      <figure class="prog reveal" data-full="assets/img/prog-09.jpg"><img src="assets/img/prog-09.jpg" alt="ทางเดินภายในหลังฉาบผนัง" loading="lazy"><span class="cap"><b>15</b>ทางเดินภายในหลังฉาบผนัง</span></figure>
-      <figure class="prog reveal" data-full="assets/img/prog-10.jpg"><img src="assets/img/prog-10.jpg" alt="ภาพรวมตัวบ้าน" loading="lazy"><span class="cap"><b>16</b>ภาพรวมตัวบ้าน</span></figure>
-      <figure class="prog reveal" data-full="assets/img/prog-11.jpg"><img src="assets/img/prog-11.jpg" alt="ปูกระเบื้องผนัง ใช้ตัวปรับระดับกระเบื้อง" loading="lazy"><span class="cap"><b>17</b>ปูกระเบื้องผนัง ใช้ตัวปรับระดับกระเบื้อง</span></figure>
-      <figure class="prog reveal" data-full="assets/img/prog-12.jpg"><img src="assets/img/prog-12.jpg" alt="ปูกระเบื้องผนัง" loading="lazy"><span class="cap"><b>18</b>ปูกระเบื้องผนัง</span></figure>
-      <figure class="prog reveal" data-full="assets/img/prog-13.jpg"><img src="assets/img/prog-13.jpg" alt="งานฝ้าเพดานทางเดิน" loading="lazy"><span class="cap"><b>19</b>งานฝ้าเพดานทางเดิน</span></figure>
-      <figure class="prog reveal" data-full="assets/img/prog-14.jpg"><img src="assets/img/prog-14.jpg" alt="ปูกระเบื้องพื้น (ล่าสุด)" loading="lazy"><span class="cap"><b>20</b>ปูกระเบื้องพื้น (ล่าสุด)</span></figure>
+      <figure class="prog reveal" data-full="assets/img/prog-02.jpg"><img src="assets/img/prog-02.jpg" alt="วัดตรวจระยะเหล็กเสริมก่อนเทคอนกรีต" loading="lazy"><span class="cap"><b>04</b>วัดตรวจระยะเหล็กเสริมก่อนเทคอนกรีต</span></figure>
+      <figure class="prog reveal" data-full="assets/img/prog-03.jpg"><img src="assets/img/prog-03.jpg" alt="หล่อเสาโครงสร้าง" loading="lazy"><span class="cap"><b>05</b>หล่อเสาโครงสร้าง</span></figure>
+      <figure class="prog reveal" data-full="assets/img/prog-15.jpg"><img src="assets/img/prog-15.jpg" alt="โครงหลังคาเหล็กครบทั้งหลัง" loading="lazy"><span class="cap"><b>06</b>โครงหลังคาเหล็กครบทั้งหลัง</span></figure>
+      <figure class="prog reveal" data-full="assets/img/prog-16.jpg"><img src="assets/img/prog-16.jpg" alt="มุงหลังคาเสร็จ" loading="lazy"><span class="cap"><b>07</b>มุงหลังคาเสร็จ</span></figure>
+      <figure class="prog reveal" data-full="assets/img/prog-17.jpg"><img src="assets/img/prog-17.jpg" alt="ฉาบผนังภายนอกรอบบ้าน" loading="lazy"><span class="cap"><b>08</b>ฉาบผนังภายนอกรอบบ้าน</span></figure>
+      <figure class="prog reveal" data-full="assets/img/prog-10.jpg"><img src="assets/img/prog-10.jpg" alt="ภาพรวมตัวบ้าน" loading="lazy"><span class="cap"><b>09</b>ภาพรวมตัวบ้าน</span></figure>
+      <figure class="prog reveal" data-full="assets/img/prog-11.jpg"><img src="assets/img/prog-11.jpg" alt="ปูกระเบื้องผนัง ใช้ตัวปรับระดับ" loading="lazy"><span class="cap"><b>10</b>ปูกระเบื้องผนัง ใช้ตัวปรับระดับ</span></figure>
+      <figure class="prog reveal" data-full="assets/img/prog-14.jpg"><img src="assets/img/prog-14.jpg" alt="ปูกระเบื้องพื้น (ล่าสุด)" loading="lazy"><span class="cap"><b>11</b>ปูกระเบื้องพื้น (ล่าสุด)</span></figure>
     </div>
     <p class="prog-note">ภาพทั้งหมดในส่วนนี้เป็นภาพถ่ายจริงจากหน้างาน · คลิกที่ภาพเพื่อดูขนาดเต็ม</p>
   </div>
