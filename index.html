@@ -355,6 +355,27 @@ form input.plain{padding-left:.9rem}
 .sp-cta{text-align:center;margin-top:1.4rem}
 @media(max-width:880px){.sp-grid{grid-template-columns:1fr}}
 img,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+
+/* ===== responsive fixes 2026-12-13 ===== */
+@media(max-width:980px){
+  .menu{display:none}
+  .nav-toggle{display:block}
+  .menu.show{display:flex;position:absolute;top:76px;left:12px;right:12px;flex-direction:column;background:var(--paper);
+    padding:.6rem;gap:.2rem;border-radius:20px;box-shadow:var(--shadow)}
+  .menu.show a{padding:.6rem 1rem}
+}
+@media(max-width:880px){
+  .hero{flex-direction:column;align-items:stretch;justify-content:center}
+  .hero-inner{padding:64px 20px 24px}
+  .hero .price-tag{position:relative;top:auto;right:auto;bottom:auto;order:2;align-self:flex-start;
+    margin:0 20px 96px;text-align:left;border-left-width:4px}
+  .hero .badge{max-width:100%;white-space:normal;line-height:1.4}
+}
+@media(max-width:400px){
+  .hero h1{font-size:2.3rem}
+  .hero p.lead{font-size:1rem}
+  .hero-cta .btn{flex:1 1 auto;justify-content:center}
+}
 </style>
 </head>
 <body>
