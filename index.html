@@ -7,7 +7,7 @@
 <meta name="description" content="ช่วยประหยัด — ขายที่ดินพร้อมบ้านเดี่ยวชั้นเดียว ต.กล้วยแพะ อ.เมืองลำปาง ที่ดิน 80 ตร.ว. 3 ห้องนอน 3 ห้องน้ำ พื้นที่ใช้สอยประมาณ 110 ตร.ม. (ไม่รวมที่จอดรถ) ที่จอดรถ 2 คัน">
 <meta property="og:title" content="ช่วยประหยัด — ที่ดินพร้อมบ้านเดี่ยวชั้นเดียว เมืองลำปาง">
 <meta property="og:description" content="ที่ดิน 80 ตร.ว. · 3 ห้องนอน 3 ห้องน้ำ · ใช้สอยประมาณ 110 ตร.ม. · จอดรถ 2 คัน · ต.กล้วยแพะ ลำปาง">
-<meta property="og:image" content="assets/img/hero.jpg">
+<meta property="og:image" content="assets/img/hero.jpg?v=3">
 <link rel="icon" type="image/png" href="assets/brand/favicon.png">
 <link rel="apple-touch-icon" href="assets/brand/app-icon.png">
 <meta name="theme-color" content="#315B50">
@@ -135,19 +135,14 @@ section{padding:84px 0}
   display:grid;place-items:center;font-weight:700;font-size:.9rem}
 
 /* GALLERY */
-.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;grid-auto-rows:210px}
-.gallery figure{overflow:hidden;border-radius:18px;cursor:pointer;position:relative;background:var(--sage-soft)}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:540px){.gallery{grid-template-columns:1fr}}
+.gallery figure{aspect-ratio:16/9;overflow:hidden;border-radius:18px;cursor:pointer;position:relative;background:var(--sage-soft)}
 .gallery figure img{width:100%;height:100%;object-fit:cover;transition:.6s}
 .gallery figure:hover img{transform:scale(1.06)}
 figcaption{position:absolute;left:12px;bottom:12px;padding:.32rem .85rem;color:var(--forest);
   font-size:.8rem;font-weight:600;background:rgba(246,244,238,.92);border-radius:999px;opacity:0;transform:translateY(6px);transition:.3s}
 figure:hover figcaption{opacity:1;transform:none}
-.g-a{grid-column:span 6;grid-row:span 2}
-.g-b{grid-column:span 3;grid-row:span 1}
-.g-c{grid-column:span 3;grid-row:span 1}
-.g-d{grid-column:span 6;grid-row:span 1}
-.g-e{grid-column:span 6;grid-row:span 1}
-.g-f{grid-column:span 6;grid-row:span 1}
 
 /* ATMOSPHERE GALLERY */
 .atmo-sub{display:inline-flex;font-size:.88rem;font-weight:600;color:var(--forest);margin:0 0 1rem;
@@ -269,7 +264,6 @@ footer .copy{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;color:#
   .tl-track{grid-template-columns:1fr 1fr}
   .loc-grid{grid-template-columns:1fr}
   .contact{grid-template-columns:1fr}
-  .gallery{grid-auto-rows:150px}
   .price-tag{bottom:auto;top:18px;right:14px;padding:.7rem 1rem}
   .price-tag b{font-size:1.25rem}
   .hero{min-height:min(80vh,620px)}
@@ -277,8 +271,6 @@ footer .copy{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;color:#
 }
 @media(max-width:540px){
   .tl-track{grid-template-columns:1fr}
-  .g-a{grid-column:span 12;grid-row:span 2}
-  .g-b,.g-c,.g-d,.g-e,.g-f{grid-column:span 6}
   .cta-band{padding:2rem}
   .brand .wm small{display:none}
 }
@@ -355,6 +347,27 @@ form input.plain{padding-left:.9rem}
 .sp-cta{text-align:center;margin-top:1.4rem}
 @media(max-width:880px){.sp-grid{grid-template-columns:1fr}}
 img,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+
+/* ===== responsive fixes 2026-12-13 ===== */
+@media(max-width:980px){
+  .menu{display:none}
+  .nav-toggle{display:block}
+  .menu.show{display:flex;position:absolute;top:76px;left:12px;right:12px;flex-direction:column;background:var(--paper);
+    padding:.6rem;gap:.2rem;border-radius:20px;box-shadow:var(--shadow)}
+  .menu.show a{padding:.6rem 1rem}
+}
+@media(max-width:880px){
+  .hero{flex-direction:column;align-items:stretch;justify-content:center}
+  .hero-inner{padding:64px 20px 24px}
+  .hero .price-tag{position:relative;top:auto;right:auto;bottom:auto;order:2;align-self:flex-start;
+    margin:0 20px 96px;text-align:left;border-left-width:4px}
+  .hero .badge{max-width:100%;white-space:normal;line-height:1.4}
+}
+@media(max-width:400px){
+  .hero h1{font-size:2.3rem}
+  .hero p.lead{font-size:1rem}
+  .hero-cta .btn{flex:1 1 auto;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -383,7 +396,7 @@ img,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <img class="bg" src="assets/img/hero.jpg" alt="ภาพจำลอง 3D บ้านเดี่ยวชั้นเดียว">
+  <img class="bg" src="assets/img/hero.jpg?v=3" alt="ภาพจำลอง 3D บ้านเดี่ยวชั้นเดียว">
   <span class="render-tag">ภาพจำลอง 3D</span>
   <div class="price-tag">
     <small>ราคาขาย</small>
@@ -418,7 +431,7 @@ img,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-
 <section id="about">
   <div class="wrap about">
     <div class="about-img reveal">
-      <img src="assets/img/ext-1.jpg" alt="ภาพจำลอง 3D บ้านพร้อมสวน">
+      <img src="assets/img/ext-3.jpg?v=3" alt="ภาพจำลอง 3D บ้านพร้อมสวน">
       <span class="render-tag">ภาพจำลอง 3D</span>
       <span class="tag2">ออกแบบเพื่อการอยู่จริง</span>
     </div>
@@ -446,12 +459,10 @@ img,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-
       <p>ภาพจำลองการออกแบบ (3D Render) — คลิกที่ภาพเพื่อดูขนาดเต็ม</p>
     </div>
     <div class="gallery reveal">
-      <figure class="g-a" data-full="assets/img/ext-2.jpg"><img src="assets/img/ext-2.jpg" alt="หน้าบ้านและที่จอดรถ"><figcaption>หน้าบ้าน · ที่จอดรถ 2 คัน</figcaption></figure>
-      <figure class="g-b" data-full="assets/img/ext-3.jpg"><img src="assets/img/ext-3.jpg" alt="มุมด้านข้างบ้าน"><figcaption>มุมด้านข้าง</figcaption></figure>
-      <figure class="g-c" data-full="assets/img/ext-4.jpg"><img src="assets/img/ext-4.jpg" alt="สวนและระเบียง"><figcaption>สวน · ระเบียง</figcaption></figure>
-      <figure class="g-d" data-full="assets/img/int-1.jpg"><img src="assets/img/int-1.jpg" alt="ห้องนั่งเล่น"><figcaption>ห้องนั่งเล่น</figcaption></figure>
-      <figure class="g-e" data-full="assets/img/int-3.jpg"><img src="assets/img/int-3.jpg" alt="ห้องครัว"><figcaption>ครัว · รับประทานอาหาร</figcaption></figure>
-      <figure class="g-f" data-full="assets/img/int-5.jpg"><img src="assets/img/int-5.jpg" alt="มุมนั่งเล่น"><figcaption>มุมนั่งเล่น</figcaption></figure>
+      <figure data-full="assets/img/ext-2.jpg?v=3"><img src="assets/img/ext-2.jpg?v=3" alt="หน้าบ้านและที่จอดรถ"><figcaption>หน้าบ้าน · ที่จอดรถ 2 คัน</figcaption></figure>
+      <figure data-full="assets/img/ext-4.jpg"><img src="assets/img/ext-4.jpg" alt="สวนและระเบียง"><figcaption>สวน · ระเบียง</figcaption></figure>
+      <figure data-full="assets/img/atmo-6.jpg"><img src="assets/img/atmo-6.jpg" alt="ที่จอดรถ"><figcaption>ที่จอดรถ</figcaption></figure>
+      <figure data-full="assets/img/atmo-7.jpg?v=3"><img src="assets/img/atmo-7.jpg?v=3" alt="หน้าบ้านและสวนหน้าบ้าน" style="object-position:50% 78%"><figcaption>หน้าบ้าน · สวนหน้าบ้าน</figcaption></figure>
     </div>
   </div>
 </section>
@@ -461,25 +472,16 @@ img,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-
   <div class="wrap">
     <div class="section-head center reveal">
       <div class="eyebrow">บรรยากาศ</div>
-      <h2 class="serif">บรรยากาศบ้าน &amp; รอบบ้าน</h2>
+      <h2 class="serif">บรรยากาศภายในบ้าน</h2>
       <p>ภาพจำลองบรรยากาศการอยู่อาศัยจริง (3D Render) — คลิกที่ภาพเพื่อดูขนาดเต็ม</p>
     </div>
     <div class="reveal">
-      <p class="atmo-sub">บรรยากาศภายในบ้าน</p>
       <div class="atmo-grid">
+        <figure data-full="assets/img/int-1.jpg"><img src="assets/img/int-1.jpg" alt="ห้องนั่งเล่น"><figcaption>ห้องนั่งเล่น</figcaption></figure>
         <figure data-full="assets/img/atmo-1.jpg"><img src="assets/img/atmo-1.jpg" alt="ห้องนั่งเล่น" loading="lazy"><figcaption>ห้องนั่งเล่น</figcaption></figure>
         <figure data-full="assets/img/atmo-2.jpg"><img src="assets/img/atmo-2.jpg" alt="นั่งเล่นเชื่อมรับประทานอาหาร" loading="lazy"><figcaption>นั่งเล่น · รับประทานอาหาร</figcaption></figure>
-        <figure data-full="assets/img/atmo-3.jpg"><img src="assets/img/atmo-3.jpg" alt="ห้องนั่งเล่นเปิดมุมมองสวน" loading="lazy"><figcaption>เปิดมุมมองสู่สวน</figcaption></figure>
-        <figure data-full="assets/img/atmo-5.jpg"><img src="assets/img/atmo-5.jpg" alt="ห้องนั่งเล่นโทนโมเดิร์น" loading="lazy"><figcaption>มุมพักผ่อนโทนโมเดิร์น</figcaption></figure>
+        <figure data-full="assets/img/int-3.jpg"><img src="assets/img/int-3.jpg" alt="ห้องครัว"><figcaption>ครัว · รับประทานอาหาร</figcaption></figure>
         <figure data-full="assets/img/atmo-4.jpg"><img src="assets/img/atmo-4.jpg" alt="ทางเดินภายในบ้าน" loading="lazy"><figcaption>ทางเดินภายในบ้าน</figcaption></figure>
-      </div>
-      <p class="atmo-sub">บรรยากาศรอบบ้าน · ระเบียง · สวน</p>
-      <div class="atmo-grid">
-        <figure data-full="assets/img/atmo-6.jpg"><img src="assets/img/atmo-6.jpg" alt="หน้าบ้านและที่จอดรถ" loading="lazy"><figcaption>หน้าบ้าน · ที่จอดรถ</figcaption></figure>
-        <figure data-full="assets/img/atmo-7.jpg"><img src="assets/img/atmo-7.jpg" alt="หน้าบ้านและสวน" loading="lazy"><figcaption>หน้าบ้าน · สวนหน้าบ้าน</figcaption></figure>
-        <figure data-full="assets/img/atmo-8.jpg"><img src="assets/img/atmo-8.jpg" alt="ระเบียงนั่งเล่น" loading="lazy"><figcaption>ระเบียงนั่งเล่น</figcaption></figure>
-        <figure data-full="assets/img/atmo-9.jpg"><img src="assets/img/atmo-9.jpg" alt="ระเบียงพักผ่อนริมสวน" loading="lazy"><figcaption>ระเบียงพักผ่อนริมสวน</figcaption></figure>
-        <figure data-full="assets/img/atmo-10.jpg"><img src="assets/img/atmo-10.jpg" alt="มุมสวนรอบบ้าน" loading="lazy"><figcaption>มุมสวนรอบบ้าน</figcaption></figure>
       </div>
     </div>
   </div>
