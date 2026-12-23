@@ -189,7 +189,7 @@ figure:hover figcaption{opacity:1;transform:none}
 /* LOCATION */
 .location{background:var(--sage-soft)}
 .loc-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:1.8rem;align-items:stretch}
-.map-card{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);background:#fff;position:relative;min-height:360px;border:1px solid var(--line)}
+.map-card{isolation:isolate;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);background:#fff;position:relative;min-height:360px;border:1px solid var(--line)}
 #facmap,.gmap{width:100%;height:100%;min-height:380px;border:0;display:block}
 .map-card .map-label{position:absolute;top:12px;left:12px;z-index:500;background:rgba(246,244,238,.95);
   backdrop-filter:blur(4px);padding:.4rem .9rem;border-radius:999px;font-size:.78rem;font-weight:600;color:var(--forest);box-shadow:0 4px 12px rgba(0,0,0,.12)}
@@ -392,6 +392,8 @@ p,li,.lbl{text-wrap:pretty}
 #details .btn.alt{background:transparent;color:var(--forest);border-color:var(--forest)}
 @media(max-width:880px){.facts{grid-template-columns:1fr;padding:.6rem 1.2rem}.facts div:nth-last-child(2){border-bottom:1px solid var(--line)}}
 @media(max-width:400px){.facts div{grid-template-columns:7.6rem 1fr}}
+.calc>*{min-width:0}.calc .res .row{gap:.6rem}.calc .res b{white-space:nowrap}
+@media(max-width:400px){.calc .res{padding:1.2rem 1rem}.calc .res .big b{font-size:1.3rem}}
 .trust{display:grid;grid-template-columns:1.15fr 1fr;margin-top:3.4rem;background:var(--forest);color:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 .trust-img{position:relative;background:#000;cursor:pointer}
 .trust-img img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
@@ -425,7 +427,7 @@ p,li,.lbl{text-wrap:pretty}
       <a href="#contact">ติดต่อ</a>
     </nav>
     <a href="#contact" class="btn">นัดชมบ้าน</a>
-    <button class="nav-toggle" id="toggle">☰</button>
+    <button class="nav-toggle" id="toggle" aria-label="เปิดเมนู">☰</button>
   </div>
 </header>
 
@@ -549,7 +551,7 @@ p,li,.lbl{text-wrap:pretty}
     <div class="section-head center reveal">
       <div class="eyebrow">บรรยากาศ</div>
       <h2 class="serif">บรรยากาศภายในบ้าน</h2>
-      <p>ภาพจำลองบรรยากาศการอยู่อาศัยจริง (3D Render)<br>คลิกที่ภาพเพื่อ<span class="nb">ดูขนาดเต็ม</span></p>
+      <p>ภาพจำลองบรรยากาศภายในบ้าน (3D Render)<br>คลิกที่ภาพเพื่อ<span class="nb">ดูขนาดเต็ม</span></p>
     </div>
     <div class="reveal">
       <div class="atmo-grid">
@@ -783,9 +785,9 @@ p,li,.lbl{text-wrap:pretty}
 <!-- LIGHTBOX -->
 <div class="lb" id="lb">
   <span class="x" id="lbClose">&times;</span>
-  <button class="nav-btn prev" id="lbPrev">&#8249;</button>
+  <button class="nav-btn prev" id="lbPrev" aria-label="รูปก่อนหน้า">&#8249;</button>
   <img id="lbImg" alt="ภาพขยาย">
-  <button class="nav-btn next" id="lbNext">&#8250;</button>
+  <button class="nav-btn next" id="lbNext" aria-label="รูปถัดไป">&#8250;</button>
 </div>
 
 <script>
@@ -805,15 +807,15 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const items=[...document.querySelectorAll('[data-full]')];
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
 let idx=0;
-function open(i){idx=i;lbImg.src=items[i].dataset.full;lbImg.alt=(items[i].querySelector("img")||{}).alt||"ภาพขยาย";lb.classList.add('open');document.body.style.overflow='hidden';}
-function close(){lb.classList.remove('open');document.body.style.overflow='';}
-function step(d){idx=(idx+d+items.length)%items.length;lbImg.src=items[idx].dataset.full;lbImg.alt=(items[idx].querySelector("img")||{}).alt||"ภาพขยาย";}
-items.forEach((el,i)=>el.addEventListener('click',()=>open(i)));
-document.getElementById('lbClose').addEventListener('click',close);
-document.getElementById('lbPrev').addEventListener('click',e=>{e.stopPropagation();step(-1)});
-document.getElementById('lbNext').addEventListener('click',e=>{e.stopPropagation();step(1)});
-lb.addEventListener('click',e=>{if(e.target===lb)close()});
-document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+function openLb(i){idx=i;lbImg.src=items[i].dataset.full;lbImg.alt=(items[i].querySelector("img")||{}).alt||"ภาพขยาย";lb.classList.add('open');document.body.style.overflow='hidden';}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow='';}
+function stepLb(d){idx=(idx+d+items.length)%items.length;lbImg.src=items[idx].dataset.full;lbImg.alt=(items[idx].querySelector("img")||{}).alt||"ภาพขยาย";}
+items.forEach((el,i)=>el.addEventListener('click',()=>openLb(i)));
+document.getElementById('lbClose').addEventListener('click',closeLb);
+document.getElementById('lbPrev').addEventListener('click',e=>{e.stopPropagation();stepLb(-1)});
+document.getElementById('lbNext').addEventListener('click',e=>{e.stopPropagation();stepLb(1)});
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')stepLb(-1);if(e.key==='ArrowRight')stepLb(1)});
 
 // header shadow on scroll
 addEventListener('scroll',()=>{document.querySelector('header').style.boxShadow=scrollY>10?'0 6px 24px -16px rgba(36,54,48,.45)':'none'});
@@ -824,7 +826,7 @@ navLinks.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t
 
 // ===== house data (แก้ราคาที่นี่ และที่ "price" ใน application/ld+json ด้านบนของไฟล์) =====
 var HOUSE={price:2400000};
-var fmt=function(n){return Math.round(n).toLocaleString('th-TH')+' บาท';};
+var fmt=function(n){return Math.round(n).toLocaleString('th-TH')+'\u00a0บาท';};
 document.querySelectorAll('[data-price-text]').forEach(function(el){el.textContent=(HOUSE.price/1e6).toLocaleString('th-TH',{maximumFractionDigits:2})+'\u00a0ล้านบาท';});
 
 // loan calculator: ลดต้นลดดอก (ค่างวดคงที่รายเดือน)
@@ -860,7 +862,7 @@ if(lf){lf.addEventListener('submit',function(e){
   if(f.time.value)t+='\nช่วงเวลา: '+f.time.value;
   if(f.message.value.trim())t+='\nข้อความ: '+f.message.value.trim();
   window.open('https://line.me/R/oaMessage/%40549ympfv/?'+encodeURIComponent(t),'_blank');
-  show('เปิด LINE แล้ว กด "ส่ง" ในแชทเพื่อส่งข้อมูลถึงเรา หากแอปไม่เปิด โทร 085-050-9261','#315B50');
+  show('เปิด LINE แล้ว กด "ส่ง" ในแชตเพื่อส่งข้อมูลถึงเรา หากแอปไม่เปิด โทร 085-050-9261','#315B50');
 });}
 </script>
 
@@ -883,8 +885,9 @@ if(lf){lf.addEventListener('submit',function(e){
   function pin(emoji,bg){return L.divIcon({className:'',html:'<div style="width:34px;height:34px;border-radius:50% 50% 50% 0;background:'+bg+';transform:rotate(-45deg);box-shadow:0 3px 8px rgba(0,0,0,.35);display:grid;place-items:center"><span style="transform:rotate(45deg);font-size:16px">'+emoji+'</span></div>',iconSize:[34,34],iconAnchor:[17,32],popupAnchor:[0,-30]});}
   function build(){
     if(built)return; built=true;
-    var map=L.map('facmap',{scrollWheelZoom:false}).setView([18.252,99.497],12);
+    var map=L.map('facmap',{scrollWheelZoom:false,zoomControl:false}).setView([18.252,99.497],12);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+    L.control.zoom({position:'topright'}).addTo(map);
     var grp=[];
     L.circle(home,{radius:700,color:'#315B50',weight:2,fillColor:'#315B50',fillOpacity:.18}).addTo(map).bindPopup('<b>บริเวณที่ตั้งบ้านช่วยประหยัด</b><br>ต.กล้วยแพะ อ.เมืองลำปาง (โดยประมาณ)');
     grp.push(home);
@@ -892,7 +895,7 @@ if(lf){lf.addEventListener('submit',function(e){
       L.marker(f.c,{icon:pin(f.i,'#C98268')}).addTo(map).bindPopup('<b>'+f.n+'</b><br>ห่างประมาณ '+f.d+' (เส้นตรง)');
       grp.push(f.c);
     });
-    map.fitBounds(grp,{padding:[40,40]});
+    map.fitBounds(grp,{paddingTopLeft:[40,95],paddingBottomRight:[40,40]});
     setTimeout(function(){map.invalidateSize()},200);
   }
   var sec=document.getElementById('facmap');
