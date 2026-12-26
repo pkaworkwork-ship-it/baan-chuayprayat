@@ -318,6 +318,25 @@ footer .copy{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;color:#
 .calc .res b{font-family:'Manrope',sans-serif;font-size:1.3rem}
 .calc .res .big b{font-size:2rem}
 .calc .warn{grid-column:1/-1;font-size:.82rem;color:var(--muted);background:var(--sage-soft);border-radius:14px;padding:.8rem 1rem}
+/* bank comparison */
+.banks{grid-column:1/-1}
+.banks h3{font-size:1.1rem;color:var(--forest)}
+.banks>p{font-size:.86rem;color:var(--muted);margin:.2rem 0 1rem}
+.bank-list{display:grid;gap:.6rem}
+.bank{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:.4rem 1rem;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:.85rem 1rem}
+.bank.on{border-color:var(--forest);background:var(--sage-soft)}
+.bank b{display:block}
+.bank small{display:block;font-size:.78rem;color:var(--muted);line-height:1.5}
+.bank small a{color:var(--forest);text-decoration:underline}
+.bank .num b{font-family:'Manrope','Noto Sans Thai',sans-serif;font-size:1.1rem;color:var(--forest)}
+.bank .old{color:#9A4F34;font-weight:600}
+.bank button{min-width:6.4rem;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;min-height:44px;padding:.4rem 1.1rem;border-radius:999px;border:1.5px solid var(--forest);background:transparent;color:var(--forest)}
+.bank.on button{background:var(--forest);color:#fff}
+.bank button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:880px){
+  .bank{grid-template-columns:1fr 1fr}
+  .bank .who,.bank button{grid-column:1/-1}
+}
 /* form extras */
 form select{width:100%;padding:.78rem .9rem;border:1.5px solid var(--line);border-radius:14px;font-family:inherit;font-size:.95rem;background:#fff;color:var(--charcoal)}
 form .two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
@@ -680,7 +699,7 @@ p,li,.lbl{text-wrap:pretty}
     <div class="section-head center reveal">
       <div class="eyebrow">คำนวณสินเชื่อ</div>
       <h2 class="serif">ประมาณค่างวดผ่อนบ้านเบื้องต้น</h2>
-      <p>ปรับเงินดาวน์ ระยะเวลา และดอกเบี้ยได้เอง<br>คำนวณแบบลดต้นลดดอก ไม่มีการเก็บข้อมูลใด ๆ</p>
+      <p>เลือกเทียบตามธนาคาร หรือปรับดอกเบี้ยเองได้<br>คำนวณแบบลดต้นลดดอก ไม่มีการเก็บข้อมูลใด ๆ</p>
     </div>
     <div class="calc reveal">
       <div>
@@ -690,15 +709,22 @@ p,li,.lbl{text-wrap:pretty}
         <input type="range" id="cDown" min="0" max="30" step="1" value="10">
         <label for="cYears">ระยะเวลาผ่อน</label>
         <select id="cYears"></select>
+        <label for="cBank">ธนาคาร</label>
+        <select id="cBank"><option value="">กำหนดดอกเบี้ยเอง</option></select>
         <label for="cRate">อัตราดอกเบี้ยสมมติ (% ต่อปี)</label>
         <input type="number" id="cRate" min="0" max="20" step="0.05" value="6">
       </div>
       <div class="res" aria-live="polite">
         <div class="row"><span>เงินดาวน์</span><b id="rDown">-</b></div>
         <div class="row"><span>วงเงินกู้โดยประมาณ</span><b id="rLoan">-</b></div>
-        <div class="row big"><span>ค่างวดต่อเดือนโดยประมาณ</span><b id="rPay">-</b></div>
+        <div class="row big"><span id="rPayLabel">ค่างวดต่อเดือนโดยประมาณ</span><b id="rPay">-</b></div>
       </div>
-      <p class="warn">⚠️ ผลลัพธ์เป็นเพียงการประมาณการเบื้องต้น ใช้อัตราดอกเบี้ยคงที่ตลอดสัญญา ยังไม่รวม<span class="nb">ค่าธรรมเนียม</span> ค่าโอน ค่าจดจำนอง และเบี้ยประกัน<br>วงเงินอนุมัติ อัตราดอกเบี้ย และค่างวดจริง<span class="nb">ขึ้นอยู่กับ</span>การพิจารณาของธนาคาร</p>
+      <div class="banks">
+        <h3>เทียบค่างวดตามธนาคาร</h3>
+        <p>ใช้ราคา เงินดาวน์ และระยะเวลาที่เลือกไว้ด้านบน <span class="nb">คิดจากดอกเบี้ยเฉลี่ย 3 ปีแรก</span> <span class="nb">ที่ธนาคารประกาศ</span></p>
+        <div class="bank-list" id="bankList"></div>
+      </div>
+      <p class="warn">⚠️ ผลลัพธ์เป็นเพียงการประมาณการเบื้องต้น ใช้อัตราดอกเบี้ยเดียวตลอดสัญญา หลังปีที่ 3 <span class="nb">ดอกเบี้ยมักปรับสูงขึ้น</span> ค่างวดจึงอาจเพิ่ม ยังไม่รวม<span class="nb">ค่าธรรมเนียม</span> ค่าโอน ค่าจดจำนอง และเบี้ยประกัน<br>วงเงินอนุมัติ อัตราดอกเบี้ย และค่างวดจริง<span class="nb">ขึ้นอยู่กับ</span>การพิจารณาของธนาคาร</p>
     </div>
   </div>
 </section>
@@ -829,22 +855,67 @@ var HOUSE={price:2400000};
 var fmt=function(n){return Math.round(n).toLocaleString('th-TH')+'\u00a0บาท';};
 document.querySelectorAll('[data-price-text]').forEach(function(el){el.textContent=(HOUSE.price/1e6).toLocaleString('th-TH',{maximumFractionDigits:2})+'\u00a0ล้านบาท';});
 
+// ===== ดอกเบี้ยบ้านรายธนาคาร (แก้ที่นี่เมื่อธนาคารประกาศอัตราใหม่) =====
+// avg3 = ดอกเบี้ยเฉลี่ย 3 ปีแรก (% ต่อปี), maxYears = ระยะเวลากู้สูงสุด, checked = วันที่ตรวจจากเว็บธนาคาร
+// until = วันสุดท้ายของโปรโมชัน (ไม่ใส่ถ้าธนาคารไม่ระบุ) พ้นวันนี้แล้วเว็บจะขึ้นเตือนเอง
+var BANKS=[
+  {id:'kbank',name:'กสิกรไทย',note:'อัตราเริ่มต้น ปีแรก 1.99%',avg3:3.18,maxYears:30,until:'2026-12-31',checked:'2026-12-26',url:'https://www.kasikornbank.com/th/personal/loan/home-loan/pages/home-loan.aspx'},
+  {id:'gsb-ins',name:'ออมสิน (ทำประกันสินเชื่อ)',note:'ปีที่ 4 เป็นต้นไป MRR-0.75%',avg3:4.245,maxYears:40,checked:'2026-12-26',url:'https://www.gsb.or.th/personals/homeloan/'},
+  {id:'gsb',name:'ออมสิน (ไม่ทำประกัน)',note:'ปีที่ 4 เป็นต้นไป MRR-0.25%',avg3:4.745,maxYears:40,checked:'2026-12-26',url:'https://www.gsb.or.th/personals/homeloan/'}
+];
+
 // loan calculator: ลดต้นลดดอก (ค่างวดคงที่รายเดือน)
 (function(){
   var P=document.getElementById('cPrice'),D=document.getElementById('cDown'),Y=document.getElementById('cYears'),R=document.getElementById('cRate');
   if(!P)return;
   P.value=HOUSE.price;
   for(var y=5;y<=40;y+=5){var o=document.createElement('option');o.value=y;o.textContent=y+' ปี';if(y===30)o.selected=true;Y.appendChild(o);}
+  var B=document.getElementById('cBank'),list=document.getElementById('bankList');
+  var thDate=function(d){return new Date(d+'T12:00:00+07:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit',timeZone:'Asia/Bangkok'});};
+  var expired=function(b){return !!b.until&&Date.now()>new Date(b.until+'T23:59:59+07:00').getTime();};
+  function payment(loan,rate,yrs){
+    var n=yrs*12,r=rate/100/12;
+    return loan<=0?0:(r===0?loan/n:loan*r/(1-Math.pow(1+r,-n)));
+  }
+  BANKS.forEach(function(b){
+    var o=document.createElement('option');o.value=b.id;o.textContent=b.name;B.appendChild(o);
+    var row=document.createElement('div');row.className='bank';
+    row.innerHTML='<div class="who"><b>'+b.name+'</b><small>'+b.note+' · กู้ได้สูงสุด '+b.maxYears+' ปี</small>'+
+      (b.until?'<small class="'+(expired(b)?'old':'')+'">'+(expired(b)?'โปรโมชันหมดเขตแล้วเมื่อ ':'โปรโมชันถึง ')+thDate(b.until)+(expired(b)?' โปรดเช็กอัตราใหม่':'')+'</small>':'')+
+      '<small><a href="'+b.url+'" target="_blank" rel="noopener">เว็บธนาคาร</a> (ข้อมูล ณ '+thDate(b.checked)+')</small></div>'+
+      '<div class="num"><small>เฉลี่ย 3 ปีแรก</small><b>'+b.avg3+'%</b></div>'+
+      '<div class="num"><small>ค่างวดต่อเดือน</small><b class="pay"></b></div>'+
+      '<button type="button" aria-label="เลือก'+b.name+'">เลือก</button>';
+    b.row=row;b.btn=row.querySelector('button');b.pay=row.querySelector('.pay');b.opt=o;
+    b.btn.addEventListener('click',function(){B.value=b.id;pick();});
+    list.appendChild(row);
+  });
+  function pick(){
+    BANKS.forEach(function(b){if(b.id===B.value)R.value=b.avg3;});
+    calc();
+  }
   function calc(){
-    var price=Math.max(0,+P.value||0),pct=+D.value,yrs=+Y.value,rate=Math.max(0,+R.value||0);
-    var down=price*pct/100,loan=price-down,n=yrs*12,r=rate/100/12;
-    var pay=loan<=0?0:(r===0?loan/n:loan*r/(1-Math.pow(1+r,-n)));
+    var price=Math.max(0,+P.value||0),pct=+D.value,yrs=+Y.value;
+    // ธนาคารที่เลือกไว้ให้กู้ไม่ถึงระยะเวลานี้ ให้กลับไปเป็นกำหนดเอง
+    BANKS.forEach(function(b){if(b.id===B.value&&yrs>b.maxYears)B.value='';});
+    var rate=Math.max(0,+R.value||0),down=price*pct/100,loan=price-down;
     document.getElementById('oDown').textContent=pct+'%';
     document.getElementById('rDown').textContent=fmt(down);
     document.getElementById('rLoan').textContent=fmt(loan);
-    document.getElementById('rPay').textContent=fmt(pay);
+    document.getElementById('rPay').textContent=fmt(payment(loan,rate,yrs));
+    document.getElementById('rPayLabel').textContent=B.value?'ค่างวดต่อเดือนช่วง 3 ปีแรกโดยประมาณ':'ค่างวดต่อเดือนโดยประมาณ';
+    BANKS.forEach(function(b){
+      var ok=yrs<=b.maxYears,on=b.id===B.value;
+      b.pay.textContent=ok?fmt(payment(loan,b.avg3,yrs)):'กู้ไม่ถึง '+yrs+' ปี';
+      b.btn.disabled=b.opt.disabled=!ok;
+      b.btn.textContent=on?'เลือกแล้ว':'เลือก';
+      b.btn.setAttribute('aria-pressed',on);
+      b.row.classList.toggle('on',on);
+    });
   }
-  [P,D,Y,R].forEach(function(el){el.addEventListener('input',calc);});
+  [P,D,Y].forEach(function(el){el.addEventListener('input',calc);});
+  R.addEventListener('input',function(){B.value='';calc();});
+  B.addEventListener('change',pick);
   calc();
 })();
 
