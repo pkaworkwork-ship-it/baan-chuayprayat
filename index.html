@@ -319,23 +319,33 @@ footer .copy{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;color:#
 .calc .res .big b{font-size:2rem}
 .calc .warn{grid-column:1/-1;font-size:.82rem;color:var(--muted);background:var(--sage-soft);border-radius:14px;padding:.8rem 1rem}
 /* bank comparison */
-.banks{grid-column:1/-1}
-.banks h3{font-size:1.1rem;color:var(--forest)}
-.banks>p{font-size:.86rem;color:var(--muted);margin:.2rem 0 1rem}
+.banks{grid-column:1/-1;border:1.5px solid var(--line);border-radius:16px;background:#fff}
+.banks summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;list-style:none;min-height:52px;padding:.7rem 1.1rem;font-weight:600;color:var(--forest);border-radius:16px}
+.banks summary::-webkit-details-marker{display:none}
+.banks summary::after{content:'';flex:none;width:.6rem;height:.6rem;border:solid var(--forest);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.banks[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.banks .in{padding:0 1.1rem 1.1rem}
+.banks .in>p{font-size:.86rem;color:var(--muted);margin:0 0 1rem}
 .bank-list{display:grid;gap:.6rem}
-.bank{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:.4rem 1rem;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:.85rem 1rem}
+.bank{display:grid;grid-template-columns:1.6fr .8fr .9fr 15.5rem;gap:.4rem 1rem;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:.85rem 1rem}
 .bank.on{border-color:var(--forest);background:var(--sage-soft)}
 .bank b{display:block}
 .bank small{display:block;font-size:.78rem;color:var(--muted);line-height:1.5}
-.bank small a{color:var(--forest);text-decoration:underline}
 .bank .num b{font-family:'Manrope','Noto Sans Thai',sans-serif;font-size:1.1rem;color:var(--forest)}
 .bank .old{color:#9A4F34;font-weight:600}
-.bank button{min-width:6.4rem;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;min-height:44px;padding:.4rem 1.1rem;border-radius:999px;border:1.5px solid var(--forest);background:transparent;color:var(--forest)}
+.bank .act{display:flex;gap:.5rem;justify-content:flex-end}
+.bank .act>*{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;min-height:44px;padding:.4rem .7rem;white-space:nowrap;border-radius:999px;border:1.5px solid var(--forest);background:transparent;color:var(--forest)}
+.bank .act button{min-width:6.2rem}
+.bank .act a{border-color:var(--sage)}
+.bank .act a:hover{border-color:var(--forest)}
 .bank.on button{background:var(--forest);color:#fff}
 .bank button:disabled{opacity:.45;cursor:not-allowed}
+.bank.link{grid-template-columns:1fr auto}
 @media(max-width:880px){
   .bank{grid-template-columns:1fr 1fr}
-  .bank .who,.bank button{grid-column:1/-1}
+  .bank .who,.bank .act{grid-column:1/-1}
+  .bank .act>*{flex:1}
+  .bank.link{grid-template-columns:1fr}
 }
 /* form extras */
 form select{width:100%;padding:.78rem .9rem;border:1.5px solid var(--line);border-radius:14px;font-family:inherit;font-size:.95rem;background:#fff;color:var(--charcoal)}
@@ -719,11 +729,13 @@ p,li,.lbl{text-wrap:pretty}
         <div class="row"><span>วงเงินกู้โดยประมาณ</span><b id="rLoan">-</b></div>
         <div class="row big"><span id="rPayLabel">ค่างวดต่อเดือนโดยประมาณ</span><b id="rPay">-</b></div>
       </div>
-      <div class="banks">
-        <h3>เทียบค่างวดตามธนาคาร</h3>
+      <details class="banks">
+        <summary>เทียบค่างวดตามธนาคาร</summary>
+        <div class="in">
         <p>ใช้ราคา เงินดาวน์ และระยะเวลาที่เลือกไว้ด้านบน <span class="nb">คิดจากดอกเบี้ยเฉลี่ย 3 ปีแรก</span> <span class="nb">ที่ธนาคารประกาศ</span></p>
         <div class="bank-list" id="bankList"></div>
-      </div>
+        </div>
+      </details>
       <p class="warn">⚠️ ผลลัพธ์เป็นเพียงการประมาณการเบื้องต้น ใช้อัตราดอกเบี้ยเดียวตลอดสัญญา หลังปีที่ 3 <span class="nb">ดอกเบี้ยมักปรับสูงขึ้น</span> ค่างวดจึงอาจเพิ่ม ยังไม่รวม<span class="nb">ค่าธรรมเนียม</span> ค่าโอน ค่าจดจำนอง และเบี้ยประกัน<br>วงเงินอนุมัติ อัตราดอกเบี้ย และค่างวดจริง<span class="nb">ขึ้นอยู่กับ</span>การพิจารณาของธนาคาร</p>
     </div>
   </div>
@@ -863,6 +875,12 @@ var BANKS=[
   {id:'gsb-ins',name:'ออมสิน (ทำประกันสินเชื่อ)',note:'ปีที่ 4 เป็นต้นไป MRR-0.75%',avg3:4.245,maxYears:40,checked:'2026-12-26',url:'https://www.gsb.or.th/personals/homeloan/'},
   {id:'gsb',name:'ออมสิน (ไม่ทำประกัน)',note:'ปีที่ 4 เป็นต้นไป MRR-0.25%',avg3:4.745,maxYears:40,checked:'2026-12-26',url:'https://www.gsb.or.th/personals/homeloan/'}
 ];
+// ธนาคารที่ยังไม่มีตัวเลขดอกเบี้ย แสดงเฉพาะปุ่มไปเว็บธนาคาร
+var BANK_LINKS=[
+  {name:'กรุงไทย',url:'https://krungthai.com/th/personal/loan/housing-loan/634'},
+  {name:'ไทยพาณิชย์',url:'https://www.scb.co.th/th/personal-banking/loans/home-loans/scb-new-loan'},
+  {name:'ธอส.',url:'https://www.ghbank.co.th/product-detail/home-loan-2569-q4'}
+];
 
 // loan calculator: ลดต้นลดดอก (ค่างวดคงที่รายเดือน)
 (function(){
@@ -877,17 +895,23 @@ var BANKS=[
     var n=yrs*12,r=rate/100/12;
     return loan<=0?0:(r===0?loan/n:loan*r/(1-Math.pow(1+r,-n)));
   }
+  var webBtn=function(b){return '<a href="'+b.url+'" target="_blank" rel="noopener" aria-label="เว็บธนาคาร '+b.name+' (เปิดแท็บใหม่)">เว็บธนาคาร ↗</a>';};
   BANKS.forEach(function(b){
     var o=document.createElement('option');o.value=b.id;o.textContent=b.name;B.appendChild(o);
     var row=document.createElement('div');row.className='bank';
     row.innerHTML='<div class="who"><b>'+b.name+'</b><small>'+b.note+' · กู้ได้สูงสุด '+b.maxYears+' ปี</small>'+
       (b.until?'<small class="'+(expired(b)?'old':'')+'">'+(expired(b)?'โปรโมชันหมดเขตแล้วเมื่อ ':'โปรโมชันถึง ')+thDate(b.until)+(expired(b)?' โปรดเช็กอัตราใหม่':'')+'</small>':'')+
-      '<small><a href="'+b.url+'" target="_blank" rel="noopener">เว็บธนาคาร</a> (ข้อมูล ณ '+thDate(b.checked)+')</small></div>'+
+      '<small>ข้อมูล ณ '+thDate(b.checked)+'</small></div>'+
       '<div class="num"><small>เฉลี่ย 3 ปีแรก</small><b>'+b.avg3+'%</b></div>'+
       '<div class="num"><small>ค่างวดต่อเดือน</small><b class="pay"></b></div>'+
-      '<button type="button" aria-label="เลือก'+b.name+'">เลือก</button>';
+      '<div class="act"><button type="button">เลือก</button>'+webBtn(b)+'</div>';
     b.row=row;b.btn=row.querySelector('button');b.pay=row.querySelector('.pay');b.opt=o;
     b.btn.addEventListener('click',function(){B.value=b.id;pick();});
+    list.appendChild(row);
+  });
+  BANK_LINKS.forEach(function(b){
+    var row=document.createElement('div');row.className='bank link';
+    row.innerHTML='<div class="who"><b>'+b.name+'</b><small>ดูอัตราดอกเบี้ยล่าสุดที่เว็บธนาคาร</small></div><div class="act">'+webBtn(b)+'</div>';
     list.appendChild(row);
   });
   function pick(){
