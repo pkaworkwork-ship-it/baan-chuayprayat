@@ -10,7 +10,7 @@
 - สถานะ: กำลังก่อสร้าง กำหนดสร้างเสร็จพฤษภาคม 2570
 - ที่ตั้ง ต.กล้วยแพะ อ.เมืองลำปาง ย่านถนนลำปาง–แม่ทะ (1037)
 
-> แก้ราคาใน index.html 2 จุด: `var HOUSE={priceMin:` และ `"lowPrice"`,`"highPrice"` ใน `application/ld+json` ด้านบนของไฟล์
+> แก้ราคาใน index.html 3 จุด: คำอธิบายเว็บ (description), `var HOUSE={priceMin:` และ `"lowPrice"`,`"highPrice"` ใน `application/ld+json` ด้านบนของไฟล์
 > ฟอร์มนัดชมจะเปิด LINE @549ympfv พร้อมข้อความที่ลูกค้ากรอก ส่วนปุ่ม LINE อื่นและ QR ใช้ https://line.me/ti/p/KnzDZnOwLx
 
 ## สิ่งที่อยู่ในเว็บ
