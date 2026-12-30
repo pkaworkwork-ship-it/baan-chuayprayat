@@ -77,7 +77,7 @@ header{
 .brand .wm b{font-family:'Noto Sans Thai',sans-serif;font-weight:700;font-size:1.08rem;color:var(--charcoal)}
 .brand .wm small{font-family:'Manrope',sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--forest);font-weight:700;margin-top:4px}
 .menu{display:flex;gap:.2rem;font-size:.9rem;font-weight:500;background:var(--paper);border:1px solid var(--line);padding:4px;border-radius:999px}
-.menu a{color:var(--charcoal);padding:.42rem .9rem;border-radius:999px;transition:.2s;white-space:nowrap}
+.menu a{color:var(--charcoal);padding:.42rem .62rem;border-radius:999px;transition:.2s;white-space:nowrap}
 .menu a:hover{background:var(--sage-soft)}
 .menu a.active{background:var(--forest);color:#fff}
 .btn{
@@ -86,6 +86,7 @@ header{
   padding:.72rem 1.45rem;border-radius:999px;font-size:.95rem;
   transition:.25s;border:1.5px solid var(--forest);cursor:pointer;font-family:inherit;
 }
+.nav > .btn{white-space:nowrap;flex:none}
 .btn::after{content:"→";font-family:'Manrope',sans-serif;transition:transform .25s}
 .btn:hover{background:var(--forest-dark);border-color:var(--forest-dark);box-shadow:var(--shadow)}
 .btn:hover::after{transform:translateX(3px)}
@@ -347,6 +348,19 @@ footer .copy{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;color:#
   .bank .act>*{flex:1}
   .bank.link{grid-template-columns:1fr}
 }
+/* faq */
+.faq-grid{columns:2;column-gap:1.4rem}
+.faq-group{break-inside:avoid;margin-bottom:1.4rem;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.4rem .5rem;box-shadow:var(--shadow-sm)}
+.faq-group h3{font-size:1.08rem;color:var(--forest);padding-bottom:.6rem}
+.faq-group details{border-top:1px solid var(--line)}
+.faq-group summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;list-style:none;min-height:52px;padding:.7rem 0;font-weight:500;line-height:1.5}
+.faq-group summary::-webkit-details-marker{display:none}
+.faq-group summary::after{content:'';flex:none;width:.55rem;height:.55rem;margin-right:.2rem;border:solid var(--forest);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.faq-group details[open] summary{color:var(--forest);font-weight:600}
+.faq-group details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.faq-group details p{color:var(--muted);font-size:.95rem;padding:0 1.6rem 1rem 0}
+.faq-group details a{color:var(--forest);font-weight:600;text-decoration:underline}
+@media(max-width:880px){.faq-grid{columns:1}.faq-group{padding:1rem 1.1rem .3rem}}
 /* form extras */
 form select{width:100%;padding:.78rem .9rem;border:1.5px solid var(--line);border-radius:14px;font-family:inherit;font-size:.95rem;background:#fff;color:var(--charcoal)}
 form .two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
@@ -375,7 +389,7 @@ form input.plain{padding-left:.9rem}
 @media(max-width:540px){ form .two{grid-template-columns:1fr} }
 .sp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
 .sp-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow-sm);cursor:pointer}
-.sp-card img{width:100%;border-radius:14px;display:block;background:#fff}
+.sp-card img{width:100%;height:auto;border-radius:14px;display:block;background:#fff}
 .sp-card h3{margin:.9rem .3rem .2rem;font-size:1.05rem}
 .sp-card p{color:var(--muted);font-size:.9rem;padding:0 .3rem .2rem}
 .sp-facts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem;justify-content:center}
@@ -453,6 +467,7 @@ p,li,.lbl{text-wrap:pretty}
       <a href="#location">ทำเล</a>
       <a href="#progress">ความคืบหน้า</a>
       <a href="#loan">คำนวณสินเชื่อ</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">ติดต่อ</a>
     </nav>
     <a href="#contact" class="btn">นัดชมบ้าน</a>
@@ -627,12 +642,12 @@ p,li,.lbl{text-wrap:pretty}
     </div>
     <div class="sp-grid">
       <div class="sp-card reveal" data-full="assets/img/site-plan-full.jpg">
-        <img src="assets/img/site-plan.jpg?v=2" alt="ผังแบ่งแปลงที่ดินโครงการช่วยประหยัด" loading="lazy">
+        <img width="1200" height="864" src="assets/img/site-plan.jpg?v=2" alt="ผังแบ่งแปลงที่ดินโครงการช่วยประหยัด" loading="lazy">
         <h3>ผังแบ่งแปลงที่ดิน (โดยประมาณ)</h3>
         <p>ขนาดแปลงตั้งแต่ 74–200 ตร.ว. ถนนภายใน<span class="nb">กว้าง 8–10 เมตร</span><br>ผังนี้<span class="nb">ใช้ประกอบ</span>การนำเสนอ แปลงจริงอ้างอิงตามโฉนด</p>
       </div>
       <div class="sp-card reveal" data-full="assets/img/site-sat-full.jpg">
-        <img src="assets/img/site-sat.jpg?v=2" alt="ตำแหน่งบ้านที่กำลังก่อสร้างบนภาพถ่ายทางอากาศ" loading="lazy">
+        <img width="1200" height="864" src="assets/img/site-sat.jpg?v=2" alt="ตำแหน่งบ้านที่กำลังก่อสร้างบนภาพถ่ายทางอากาศ" loading="lazy">
         <h3>ตำแหน่งบ้านที่กำลังก่อสร้าง</h3>
         <p>หมุดแดงและกรอบแดงคือตำแหน่งบ้านหลังนี้ <span class="nb">ใกล้ทางหลวง</span> 1037 (<span class="nb">ลำปาง–แม่ทะ</span>)</p>
       </div>
@@ -741,6 +756,47 @@ p,li,.lbl{text-wrap:pretty}
   </div>
 </section>
 
+<!-- FAQ (แก้คำถาม-คำตอบที่นี่) -->
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">FAQ</div>
+      <h2 class="serif">คำถามที่พบบ่อย</h2>
+      <p>แตะที่คำถามเพื่อดูคำตอบ</p>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-group reveal">
+        <h3>บ้านและราคา</h3>
+        <details><summary>บ้านอยู่ที่ไหน?</summary><p>บ้านตั้งอยู่ที่<span class="nb">ตำบลกล้วยแพะ</span> <span class="nb">อำเภอเมือง</span> <span class="nb">จังหวัดลำปาง</span></p></details>
+        <details><summary>บ้านราคาเท่าไหร่?</summary><p>ราคาขายอยู่ระหว่าง <span class="nb">2.4–2.6 ล้านบาท</span> <span class="nb">ขึ้นอยู่กับแบบบ้าน</span> ราคานี้<span class="nb">รวมที่ดินและตัวบ้านแล้ว</span> <span class="nb">บ้านหลังที่แสดง</span><span class="nb">บนเว็บนี้</span> <span class="nb">ราคา <span data-price-text>2.4 ล้านบาท</span></span></p></details>
+        <details><summary>ราคาบ้านรวมอะไรบ้าง?</summary><p>ราคาบ้านรวมที่ดิน ตัวบ้าน <span class="nb">ปั๊มน้ำ</span> <span class="nb">ถังเก็บน้ำ</span> <span class="nb">เคาน์เตอร์ครัว</span> รั้ว <span class="nb">และประตูรั้ว</span></p></details>
+        <details><summary>บ้านสร้างเสร็จเมื่อไหร่?</summary><p>กำหนดก่อสร้างแล้วเสร็จใน<span class="nb">เดือนพฤษภาคม</span> <span class="nb">พ.ศ. 2570</span></p></details>
+        <details><summary>ใครเป็นผู้ก่อสร้างและขายบ้าน?</summary><p>เจ้าของที่ดิน<span class="nb">เป็นผู้ดำเนินการก่อสร้าง</span><span class="nb">และจำหน่ายบ้านเอง</span></p></details>
+        <details><summary>บ้านมีน้ำประปาและไฟฟ้าหรือไม่?</summary><p>มีระบบน้ำและไฟฟ้าเข้าถึงบริเวณบ้าน <span class="nb">และผู้ขายจะดำเนินการ</span><span class="nb">ติดตั้งมิเตอร์น้ำและไฟฟ้า</span>ให้แล้วเสร็จ<span class="nb">ก่อนส่งมอบบ้าน</span></p></details>
+      </div>
+      <div class="faq-group reveal">
+        <h3>จองและสินเชื่อ</h3>
+        <details><summary>ต้องวางเงินจองเท่าไหร่?</summary><p>วางเงินจอง <span class="nb">10,000 บาท</span> <span class="nb">และเงินจองจะนำไป</span><span class="nb">หักจากราคาบ้าน</span></p></details>
+        <details><summary>หลังจองต้องทำสัญญาภายในกี่วัน?</summary><p>ผู้ซื้อและผู้ขายต้องทำสัญญา<span class="nb">ภายใน 7 วัน</span></p></details>
+        <details><summary>มีเวลาดำเนินการขอสินเชื่อกี่วัน?</summary><p>กำหนดระยะเวลา <span class="nb">45 วัน</span> โดยเริ่มนับจาก<span class="nb">วันทำสัญญา</span></p></details>
+        <details><summary>หากธนาคารไม่อนุมัติสินเชื่อ จะได้รับเงินจองคืนหรือไม่?</summary><p>หากธนาคาร<span class="nb">ไม่อนุมัติสินเชื่อ</span> <span class="nb">ผู้ขายคืนเงินจองให้</span><span class="nb">เต็มจำนวน</span></p></details>
+      </div>
+      <div class="faq-group reveal">
+        <h3>โฉนดและวันโอน</h3>
+        <details><summary>ที่ดินมีเอกสารสิทธิ์เป็นประเภทใด?</summary><p>เป็นโฉนดที่ดิน <span class="nb">น.ส.4 จ.</span> <span class="nb">โดยผู้ขายแจ้งว่า</span><span class="nb">เอกสารสิทธิ์</span>อยู่ในชื่อ<span class="nb">เจ้าของที่ดิน</span> และ<span class="nb">ไม่มีจำนอง</span><span class="nb">หรือภาระผูกพัน</span></p></details>
+        <details><summary>ค่าโอนใครเป็นผู้จ่าย?</summary><p>ค่าธรรมเนียมการโอนแบ่งชำระระหว่าง<span class="nb">ผู้ซื้อและผู้ขาย</span> <span class="nb">ฝ่ายละครึ่ง (50/50)</span></p></details>
+        <details><summary>ภาษีวันโอนใครเป็นผู้รับผิดชอบ?</summary><p>ผู้ซื้อเป็นผู้รับผิดชอบภาษีและ<span class="nb">ค่าใช้จ่ายด้านภาษี</span>ทั้งหมดตามข้อตกลง <span class="nb">โดยรายละเอียด</span><span class="nb">รายการค่าใช้จ่าย</span>ควรระบุไว้ในสัญญา<span class="nb">ให้ชัดเจน</span></p></details>
+      </div>
+      <div class="faq-group reveal">
+        <h3>รับประกันและแจ้งซ่อม</h3>
+        <details><summary>บ้านมีการรับประกันหรือไม่?</summary><p>มีการรับประกัน<span class="nb">โครงสร้างหลัก 5 ปี</span> <span class="nb">และรับประกันหลังคา</span>และการรั่วซึม <span class="nb">ระบบไฟฟ้า</span> <span class="nb">ระบบประปา</span> ประตู หน้าต่าง กระเบื้อง <span class="nb">และงานสี 1 ปี</span> โดยเริ่มนับระยะเวลารับประกันตั้งแต่<span class="nb">วันโอนกรรมสิทธิ์</span></p></details>
+        <details><summary>มีกรณีใดบ้างที่ไม่อยู่ในการรับประกัน?</summary><p>ความเสียหายจาก<span class="nb">ภัยธรรมชาติ</span> <span class="nb">การใช้งานผิดวิธี</span> หรือการดัดแปลงแก้ไขโดย<span class="nb">บุคคลภายนอก</span> ไม่อยู่ใน<span class="nb">เงื่อนไขการรับประกัน</span></p></details>
+        <details><summary>หากพบปัญหาหลังเข้าอยู่ ต้องติดต่อใคร?</summary><p>ติดต่อ<span class="nb">คุณปาริชาติ</span>โดยตรงเพื่อแจ้งปัญหาและ<span class="nb">ประสานงานซ่อมแซม</span> <span class="nb"><a href="tel:0850509261">โทร 085-050-9261</a></span></p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CTA BAND -->
 <section style="padding-top:0">
   <div class="wrap">
@@ -802,6 +858,7 @@ p,li,.lbl{text-wrap:pretty}
         <a href="#location" style="display:block;margin-bottom:.3rem">ทำเล</a>
         <a href="#progress" style="display:block;margin-bottom:.3rem">ความคืบหน้า</a>
         <a href="#loan" style="display:block;margin-bottom:.3rem">คำนวณสินเชื่อ</a>
+        <a href="#faq" style="display:block;margin-bottom:.3rem">คำถามที่พบบ่อย</a>
         <a href="#contact" style="display:block">ติดต่อ</a>
       </div>
       <div>
